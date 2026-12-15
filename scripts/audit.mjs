@@ -6,7 +6,7 @@
  *   node scripts/audit.mjs frame [--dir 資料夾]   下載已發佈網站的免費資源（或讀 --dir），寫 audit/frame.ndjson 與 audit/strata.csv
  *   node scripts/audit.mjs sample                 依「來源 × 類別」分層抽 150 筆（固定亂數種子，可重現），寫 audit/sample.csv
  *   node scripts/audit.mjs osm-now                抽到的 OSM 地點，向 OSM 官方 API 查現在的狀態（還在嗎、最後編輯時間），寫 audit/osm-now.json
- *   node scripts/audit.mjs score                  讀 audit/verify.csv（人工查證結果），算準確率、信賴區間與分層表，寫 audit/RESULTS.md
+ *   node scripts/audit.mjs score                  讀 audit/verify.csv（人工查證結果，再用 audit/todo.csv 填好的列覆蓋），算準確率、信賴區間與分層表，寫 audit/RESULTS.md
  *
  * 只看免費資源圖層：題目是「免費資源能不能用」，平價圖層另外處理。
  */
@@ -209,7 +209,10 @@ export function score(verify, ok = isCorrect) {
 }
 
 function scoreCmd() {
-  const verify = parseCsv(fs.readFileSync(path.join(OUT, "verify.csv"), "utf8").replace(/^\uFEFF/, ""));
+  const read = (f) => (fs.existsSync(path.join(OUT, f)) ? parseCsv(fs.readFileSync(path.join(OUT, f), "utf8").replace(/^\uFEFF/, "")) : []);
+  // todo.csv 是交給人打電話、跑現場的清單；填了 status 的列蓋過 verify.csv 同 id 的列
+  const done = new Map(read("todo.csv").filter((r) => r.status).map((r) => [r.id, r]));
+  const verify = read("verify.csv").map((r) => (done.has(r.id) ? { ...r, ...done.get(r.id) } : r));
   const bad = verify.filter((r) => !LABELS.includes(r.status));
   if (bad.length) { console.error("status 只能是：" + LABELS.join("、") + "；有問題的：" + bad.map((r) => r.id).join("、")); process.exit(1); }
   const pct = (v) => (Number.isFinite(v) ? (v * 100).toFixed(1) + "%" : "—");
@@ -230,7 +233,7 @@ function scoreCmd() {
   };
   const md = [
     "# 抽核結果（自動產生：node scripts/audit.mjs score）", "",
-    `抽 ${total} 筆，查得到 ${total - unv} 筆，查不到 ${unv} 筆（清單在 verify.csv，status＝無法查證）。比例都依各層母體大小加權。`, "",
+    `抽 ${total} 筆，查得到 ${total - unv} 筆，查不到 ${unv} 筆（待查清單在 audit/todo.csv，填好 status 後重跑這個指令）。比例都依各層母體大小加權。`, "",
     "| 指標 | 只算查得到的（95% 信賴區間） | 查不到的全當錯 | 查不到的全當對 |", "|---|---|---|---|",
     line("正確率：地圖說的和現實一致", correct), line("可直接去：走進去就拿得到", walk), "",
     "## 依來源", "", "| 來源 | 抽 | 查得到 | 正確率 |", "|---|---:|---:|---|", ...by((r) => r.source), "",
