@@ -20,12 +20,15 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
+    env:
+      STEPS: ""
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: echo "STEPS=$(grep '^steps:' audit/request.txt | cut -d: -f2-)" >> "$GITHUB_ENV"
       - name: 準備查證材料
         run: |
           steps="$(grep '^steps:' audit/request.txt | cut -d: -f2-)"
@@ -36,6 +39,25 @@ jobs:
               datasets) PROBE_ALL=1 node scripts/probe-gov.mjs --save audit/raw $ids > /tmp/raw.log 2>&1 || true; tail -5 /tmp/raw.log ;;
             esac
           done
+      # 座標補齊順序實驗（ADR 0003）：需要 OSM 對照表，和建置用同一份資料檔（同一週只下載一次）
+      - id: week
+        if: contains(env.STEPS, 'coords')
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        if: contains(env.STEPS, 'coords')
+        with:
+          path: build/taiwan.osm.pbf
+          key: osm-taiwan-${{ steps.week.outputs.week }}
+          restore-keys: osm-taiwan-
+      - name: 座標補齊順序實驗
+        if: contains(env.STEPS, 'coords')
+        run: |
+          mkdir -p build
+          [ -f build/taiwan.osm.pbf ] || curl -fL --retry 3 --retry-delay 20 -A "AteYet/1.0 (+https://github.com/IINeOII/ate-yet)" -o build/taiwan.osm.pbf https://download.geofabrik.de/asia/taiwan-latest.osm.pbf
+          pip install osmium
+          python scripts/extract-osm.py build/taiwan.osm.pbf build/candidates.ndjson build/osm-lookup.ndjson
+          node scripts/audit-coords.mjs audit/raw/28592.csv audit/raw/5950.csv build/osm-lookup.ndjson > audit/coords.md
+          cat audit/coords.md
       - name: 把結果提交回分支
         if: github.event_name == 'push'
         run: |

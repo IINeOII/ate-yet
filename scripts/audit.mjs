@@ -56,7 +56,7 @@ export function allocate(sizes, total = TOTAL, min = 2) {
 export function wilson(x, n, z = 1.96) {
   if (!n) return [NaN, NaN];
   const p = x / n, d = 1 + z * z / n, c = p + z * z / (2 * n), r = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n));
-  return [(c - r) / d, (c + r) / d];
+  return [Math.max(0, (c - r) / d), Math.min(1, (c + r) / d)];
 }
 
 /**
@@ -64,7 +64,13 @@ export function wilson(x, n, z = 1.96) {
  * strata: [{ N, n, x }] → { p, lo, hi }（95%，常態近似，界在 0–1）
  */
 export function stratified(strata, z = 1.96) {
-  const N = strata.reduce((s, h) => s + h.N, 0);
+  // 一筆都查不到的層不能估：權重只在「有查到」的層之間分配，另外回傳這些層佔母體多少（cover）
+  // 層內查得到的不到一半，查得到的那幾筆就不是隨機的（例如 OSM 廁所只有對得上官方名冊的才查得到，一定「對」），也不估
+  const usable = (h) => h.n > 0 && h.n >= (h.u || 0);
+  strata = strata.map((h) => (usable(h) ? h : { ...h, n: 0 }));
+  const all = strata.reduce((s, h) => s + h.N, 0);
+  const N = strata.reduce((s, h) => s + (h.n ? h.N : 0), 0);
+  if (!N) return { p: NaN, lo: NaN, hi: NaN, cover: 0 };
   let p = 0, v = 0;
   for (const h of strata) {
     if (!h.n) continue;
@@ -75,7 +81,7 @@ export function stratified(strata, z = 1.96) {
     v += W * W * (1 - h.n / h.N) * pv * (1 - pv) / Math.max(h.n - 1, 1);
   }
   const se = Math.sqrt(v);
-  return { p, lo: Math.max(0, p - z * se), hi: Math.min(1, p + z * se) };
+  return { p, lo: Math.max(0, p - z * se), hi: Math.min(1, p + z * se), cover: N / all };
 }
 
 // ── frame：取得母體 ──
@@ -175,44 +181,61 @@ async function osmMeta() {
 }
 
 // ── score：彙整查證結果 ──
-// verify.csv 的 status：可用｜已變動｜已消失｜須先評估｜無法查證
-export const OK = new Set(["可用"]);
-export const LABELS = ["可用", "須先評估", "已變動", "已消失", "無法查證"];
+// verify.csv 的 status：可用｜須先評估｜已變動｜已消失｜不符｜無法查證
+//   不符：地點在，但不是地圖說的那種資源（例如把長照機構標成社福服務）
+// 兩種「準」：
+//   正確：地圖說的和現實一致（可用；或須先評估而且地圖已經寫明要先評估，map_warns=是）
+//   可直接去：可用（走進去就拿得到）
+export const LABELS = ["可用", "須先評估", "已變動", "已消失", "不符", "無法查證"];
+export const isCorrect = (r) => r.status === "可用" || (r.status === "須先評估" && r.map_warns === "是");
+export const isWalkIn = (r) => r.status === "可用";
 
-export function score(verify) {
+/** 依層彙整；ok(r) 決定「算成功」的條件 */
+export function score(verify, ok = isCorrect) {
   const strata = {};
   for (const r of verify) {
-    const h = (strata[r.stratum] ||= { stratum: r.stratum, N: +r.N, n: 0, x: 0, counts: {} });
+    const h = (strata[r.stratum] ||= { stratum: r.stratum, N: +r.N, n: 0, x: 0, u: 0, counts: {} });
     h.counts[r.status] = (h.counts[r.status] || 0) + 1;
-    if (r.status === "無法查證") continue; // 不猜：不算進分母，另外列清單、另外算最好與最壞情況
+    if (r.status === "無法查證") { h.u++; continue; } // 不猜：不算進分母，另外列清單、另外算最好與最壞情況
     h.n++;
-    if (OK.has(r.status)) h.x++;
+    if (ok(r)) h.x++;
   }
   const list = Object.values(strata);
   const est = stratified(list);
-  // 敏感度：把「無法查證」全當可用（最好）或全當不可用（最壞）
-  const best = stratified(list.map((h) => ({ ...h, n: h.n + (h.counts["無法查證"] || 0), x: h.x + (h.counts["無法查證"] || 0) })));
-  const worst = stratified(list.map((h) => ({ ...h, n: h.n + (h.counts["無法查證"] || 0) })));
+  // 敏感度：把「無法查證」全當成功（最好）或全當失敗（最壞）
+  const best = stratified(list.map((h) => ({ ...h, n: h.n + h.u, x: h.x + h.u })));
+  const worst = stratified(list.map((h) => ({ ...h, n: h.n + h.u })));
   return { strata: list, est, best, worst };
 }
 
 function scoreCmd() {
-  const verify = parseCsv(fs.readFileSync(path.join(OUT, "verify.csv"), "utf8").replace(/^﻿/, ""));
+  const verify = parseCsv(fs.readFileSync(path.join(OUT, "verify.csv"), "utf8").replace(/^\uFEFF/, ""));
   const bad = verify.filter((r) => !LABELS.includes(r.status));
   if (bad.length) { console.error("status 只能是：" + LABELS.join("、") + "；有問題的：" + bad.map((r) => r.id).join("、")); process.exit(1); }
-  const { strata, est, best, worst } = score(verify);
   const pct = (v) => (Number.isFinite(v) ? (v * 100).toFixed(1) + "%" : "—");
-  const lines = ["| 層（來源｜類別） | 母體 | 已查證 | 可用 | 須先評估 | 已變動 | 已消失 | 無法查證 | 可用率（95% Wilson） |", "|---|---:|---:|---:|---:|---:|---:|---:|---|"];
-  for (const h of strata.sort((a, b) => a.stratum.localeCompare(b.stratum))) {
-    const [lo, hi] = wilson(h.x, h.n);
+  const line = (name, { est, best, worst }) => `| ${name} | **${pct(est.p)}**（${pct(est.lo)}–${pct(est.hi)}），代表母體的 ${pct(est.cover)} | ${pct(worst.p)} | ${pct(best.p)} |`;
+  const correct = score(verify, isCorrect), walk = score(verify, isWalkIn);
+  const total = verify.length, unv = verify.filter((r) => r.status === "無法查證").length;
+  const rows = ["| 層（來源｜類別） | 母體 | 抽 | 可用 | 須先評估（地圖有寫／沒寫） | 已變動 | 已消失 | 不符 | 無法查證 | 正確率（95% Wilson，只算查得到的） |", "|---|---:|---:|---:|---|---:|---:|---:|---:|---|"];
+  for (const h of correct.strata.sort((a, b) => b.N - a.N)) {
     const c = (k) => h.counts[k] || 0;
-    lines.push(`| ${h.stratum} | ${h.N} | ${h.n} | ${c("可用")} | ${c("須先評估")} | ${c("已變動")} | ${c("已消失")} | ${c("無法查證")} | ${h.n ? `${pct(h.x / h.n)}（${pct(lo)}–${pct(hi)}）` : "—"} |`);
+    const warned = verify.filter((r) => r.stratum === h.stratum && r.status === "須先評估" && r.map_warns === "是").length;
+    const [lo, hi] = wilson(h.x, h.n);
+    rows.push(`| ${h.stratum} | ${h.N} | ${h.n + h.u} | ${c("可用")} | ${c("須先評估")}（${warned}／${c("須先評估") - warned}） | ${c("已變動")} | ${c("已消失")} | ${c("不符")} | ${c("無法查證")} | ${h.n ? `${pct(h.x / h.n)}（${pct(lo)}–${pct(hi)}）` : "—"} |`);
   }
+  const by = (key) => {
+    const g = {};
+    for (const r of verify) (g[key(r)] ||= []).push(r);
+    return Object.entries(g).map(([k, list]) => { const s = score(list, isCorrect); return `| ${k} | ${list.length} | ${list.filter((r) => r.status !== "無法查證").length} | ${s.est.cover ? `${pct(s.est.p)}（${pct(s.est.lo)}–${pct(s.est.hi)}）` : "查不到"} |`; });
+  };
   const md = [
-    "## 整體（依母體大小加權）", "",
-    `- 可用率：**${pct(est.p)}**（95% 信賴區間 ${pct(est.lo)}–${pct(est.hi)}），只算查證得到的`,
-    `- 敏感度：「無法查證」全部當可用 ${pct(best.p)}；全部當不可用 ${pct(worst.p)}`, "",
-    "## 分層", "", ...lines, "",
+    "# 抽核結果（自動產生：node scripts/audit.mjs score）", "",
+    `抽 ${total} 筆，查得到 ${total - unv} 筆，查不到 ${unv} 筆（清單在 verify.csv，status＝無法查證）。比例都依各層母體大小加權。`, "",
+    "| 指標 | 只算查得到的（95% 信賴區間） | 查不到的全當錯 | 查不到的全當對 |", "|---|---|---|---|",
+    line("正確率：地圖說的和現實一致", correct), line("可直接去：走進去就拿得到", walk), "",
+    "## 依來源", "", "| 來源 | 抽 | 查得到 | 正確率 |", "|---|---:|---:|---|", ...by((r) => r.source), "",
+    "## 依類別", "", "| 類別 | 抽 | 查得到 | 正確率 |", "|---|---:|---:|---|", ...by((r) => r.category), "",
+    "## 分層明細", "", ...rows, "",
   ].join("\n");
   fs.writeFileSync(path.join(OUT, "SCORE.md"), md);
   console.log(md);

@@ -1,0 +1,153 @@
+﻿id,stratum,N,source,category,name,address,phone,status,map_warns,evidence,note,checked
+g121330-3,121330|hygiene,9,臺北市街友中途之家暨盥洗服務據點,hygiene,臺北市內湖社會福利服務中心,臺北市內湖區星雲街161巷3號,(02)27928701,可用,,https://data.gov.tw/dataset/121330 ; https://www.mohw.gov.tw/ss/cp-4528-58092-204.html ; https://www-ws.gov.taipei/001/Upload/358/relfile/16495/110616/02ac663d-f975-4d56-8305-190f66cb0705.pdf,機關資料集（2026-10-13 更新）列為盥洗據點，週一至週五 8:30–17:00；衛福部通訊錄與社會局 PDF 確認地址電話,2026-12-15
+g121330-0,121330|hygiene,9,臺北市街友中途之家暨盥洗服務據點,hygiene,臺北市大安社會福利服務中心,臺北市大安區四維路198巷30弄5號,(02)27030523,可用,,https://data.gov.tw/dataset/121330 ; https://www-ws.gov.taipei/001/Upload/358/relfile/16495/110616/02ac663d-f975-4d56-8305-190f66cb0705.pdf,盥洗週一至週五 9:00–16:30；地址相符。電話：資料集與社會局 PDF 是 27030523，衛福部通訊錄是 27000960（官方兩份不一致）,2026-12-15
+g121330-6s,121330|shelter,2,臺北市街友中途之家暨盥洗服務據點,shelter,圓通居,新北市中和區圓通路143號,(02)22473005,無法查證,,,只有機關資料集（https://data.gov.tw/dataset/121330）列出，找不到第二個官方來源；中途之家要轉介,2026-12-15
+g121330-7s,121330|shelter,2,臺北市街友中途之家暨盥洗服務據點,shelter,廣安居,臺北市大同區歸綏街205號,(02)25520501,無法查證,,,只有機關資料集（https://data.gov.tw/dataset/121330）列出，找不到第二個官方來源；中途之家要轉介,2026-12-15
+g121331-1,121331|social,13,臺北市社會福利服務中心,social,臺北市大同社會福利服務中心,臺北市大同區昌吉街57號,(02)25974452,已變動,,https://www.mohw.gov.tw/ss/cp-4528-58092-204.html ; https://www-ws.gov.taipei/001/Upload/358/relfile/16495/110616/02ac663d-f975-4d56-8305-190f66cb0705.pdf,電話錯：地圖 (02)25974452，衛福部通訊錄與社會局 PDF 都是 02-2597-4280；地址相符,2026-12-15
+g121331-3,121331|social,13,臺北市社會福利服務中心,social,臺北市萬華社會福利服務中心,臺北市萬華區萬大路22號,(02)23365700,可用,,https://www.mohw.gov.tw/ss/cp-4528-58092-204.html ; https://www-ws.gov.taipei/001/Upload/358/relfile/16495/110616/02ac663d-f975-4d56-8305-190f66cb0705.pdf,地址電話相符；社福中心可直接求助,2026-12-15
+g121332-6,121332|food,13,臺北市愛心餐食補給站,food,臺北市文山社會福利服務中心,臺北市文山區興隆路二段160號,(02)29323587,須先評估,否,https://www.mohw.gov.tw/ss/cp-4528-58092-204.html ; https://n.yam.com/Article/20260615169141,地點相符；社會局 2026-06 說明：「民眾經通報並獲社工評估後，可持好食堂愛餐券」。地圖寫「急需餐食可以來這裡詢問」，沒說要先評估,2026-12-15
+g121332-5,121332|food,13,臺北市愛心餐食補給站,food,臺北市大安社會福利服務中心,臺北市大安區四維路198巷30弄5號,(02)27030523,須先評估,否,https://www-ws.gov.taipei/001/Upload/358/relfile/16495/110616/02ac663d-f975-4d56-8305-190f66cb0705.pdf ; https://n.yam.com/Article/20260615169141,同上；電話官方兩份不一致（見大安盥洗）,2026-12-15
+g125392-10,125392|food,44,新北市政府實物銀行社福中心分行及領用站,food,新北市七星社會福利服務中心,新北市汐止區新臺五路一段268號,(02)26470855,須先評估,是,https://www.mohw.gov.tw/ss/cp-4528-48204-204.html,地址電話相符（衛福部 115-09-04）；實物銀行要社工評估，地圖已寫,2026-12-15
+g125392-3,125392|food,44,新北市政府實物銀行社福中心分行及領用站,food,新北市文山社會福利服務中心,新北市新店區北新路一段86號,(02)29111819,須先評估,是,https://www.mohw.gov.tw/ss/cp-4528-48204-204.html,地址電話相符；實物銀行要社工評估，地圖已寫,2026-12-15
+g125392-30,125392|food,44,新北市政府實物銀行社福中心分行及領用站,food,新北市三重區公所,新北市三重區新北大道一段11號,(02)29862345,無法查證,,,三重區公所領用站：官方網頁找不到據點清單，只有資料集,2026-12-15
+g125392-52,125392|food,44,新北市政府實物銀行社福中心分行及領用站,food,新北市五股區公所,新北市五股區中興路四段50號,(02)22916051,無法查證,,,五股區公所：地址是公所地址（2017–18 年公所報告），電話與領用站身分找不到現行官方來源,2026-12-15
+g133048-4,133048|jobs,8,臺北市就業服務處,jobs,臺北市景美就業服務站,臺北市文山區羅斯福路6段393號,(02)89315334,可用,,https://eso.gov.taipei/cp.aspx?n=931FF3F88FFB7EEC,就業服務處網站（115-12-07 更新）地址電話相符；失業給付與職訓要預約，一般求職可直接去,2026-12-15
+g133048-8,133048|jobs,8,臺北市就業服務處,jobs,臺北市臺北車站服務臺,臺北市中正區北平西路3號,(02)23811278,可用,,https://eso.gov.taipei/cp.aspx?n=931FF3F88FFB7EEC,就業服務處網站相符；只受理一般求職求才,2026-12-15
+g147413-11,147413|food,22,桃園市安家實物銀行服務據點,food,新屋家庭服務中心,桃園市新屋區中山路277號,03-4970225,須先評估,是,https://sab.tycg.gov.tw/cp.aspx?n=7366 ; https://publicwelfare.tycg.gov.tw/PageMB?fid=26,在社會局現行清單；規定「由社工員評估資格及需求後發給物資」，地圖已寫,2026-12-15
+g147413-25,147413|food,22,桃園市安家實物銀行服務據點,food,桃園市觀音區公所,桃園市觀音區觀新路56號,03-4732121*305,須先評估,是,https://sab.tycg.gov.tw/cp.aspx?n=7366 ; https://publicwelfare.tycg.gov.tw/PageMB?fid=26,同上,2026-12-15
+g147413-23,147413|food,22,桃園市安家實物銀行服務據點,food,新住民家庭中心,桃園市桃園區復興路135號,03-3330305,須先評估,是,https://sab.tycg.gov.tw/cp.aspx?n=7366 ; https://publicwelfare.tycg.gov.tw/PageMB?fid=26,同上,2026-12-15
+g147521-205,147521|food,208,桃園市安心點愛心餐食合作店家,food,新巧越南法國麵包,桃園市龜山區文昌三街97號,,可用,,https://sab.tycg.gov.tw/cp.aspx?n=7363 ; https://data.gov.tw/dataset/147521,在 115 年合作店家名單；沒有點數的人每年可直接兌換 3 次待用餐，地圖已寫明,2026-12-15
+g147521-156,147521|food,208,桃園市安心點愛心餐食合作店家,food,梁社漢排骨桃園縣府店,桃園市桃園區縣府路188號,,可用,,https://sab.tycg.gov.tw/cp.aspx?n=7363 ; https://data.gov.tw/dataset/147521,在 115 年合作店家名單；沒有點數的人每年可直接兌換 3 次待用餐，地圖已寫明,2026-12-15
+g147521-28,147521|food,208,桃園市安心點愛心餐食合作店家,food,早安美芝城（亞美美食早餐）,桃園市大溪區內柵路一段1號,,可用,,https://sab.tycg.gov.tw/cp.aspx?n=7363 ; https://data.gov.tw/dataset/147521,在 115 年合作店家名單；沒有點數的人每年可直接兌換 3 次待用餐，地圖已寫明,2026-12-15
+g147521-34,147521|food,208,桃園市安心點愛心餐食合作店家,food,雅格麵包坊,桃園市大溪區民權東路74號,,可用,,https://sab.tycg.gov.tw/cp.aspx?n=7363 ; https://data.gov.tw/dataset/147521,在 115 年合作店家名單；沒有點數的人每年可直接兌換 3 次待用餐，地圖已寫明,2026-12-15
+g147521-211,147521|food,208,桃園市安心點愛心餐食合作店家,food,米谷飯麵餃,桃園市龜山區中山街1號,,可用,,https://sab.tycg.gov.tw/cp.aspx?n=7363 ; https://data.gov.tw/dataset/147521,在 115 年合作店家名單；沒有點數的人每年可直接兌換 3 次待用餐，地圖已寫明,2026-12-15
+g147521-231,147521|food,208,桃園市安心點愛心餐食合作店家,food,八方雲集蘆竹開南店,桃園市蘆竹區大竹路15號,,可用,,https://sab.tycg.gov.tw/cp.aspx?n=7363 ; https://data.gov.tw/dataset/147521,在 115 年合作店家名單；沒有點數的人每年可直接兌換 3 次待用餐，地圖已寫明,2026-12-15
+g147521-37,147521|food,208,桃園市安心點愛心餐食合作店家,food,玉津咖啡新明店,桃園市中壢區中山路517號,,可用,,https://sab.tycg.gov.tw/cp.aspx?n=7363 ; https://data.gov.tw/dataset/147521,在 115 年合作店家名單；沒有點數的人每年可直接兌換 3 次待用餐，地圖已寫明,2026-12-15
+g147521-193,147521|food,208,桃園市安心點愛心餐食合作店家,food,炸雞大獅桃園總醫院店,桃園市龍潭區中興路168號,,可用,,https://sab.tycg.gov.tw/cp.aspx?n=7363 ; https://data.gov.tw/dataset/147521,在 115 年合作店家名單；沒有點數的人每年可直接兌換 3 次待用餐，地圖已寫明,2026-12-15
+g159504-0,159504|jobs,13,花蓮縣就業服務據點,jobs,玉里就業服務站,花蓮縣玉里鎮光復路160號,03-8882033,無法查證,,,只有 2022 年後「不更新」的縣府資料集；勞動部 2024 新聞稿電話相符但名稱是「就業中心」、沒有地址,2026-12-15
+g159504-5,159504|jobs,13,花蓮縣就業服務據點,jobs,花蓮就業服務站,花蓮縣花蓮市國民三街25號,03-8323262,無法查證,,,只有 2022 年後「不更新」的縣府資料集；勞動部 2024 新聞稿電話相符但名稱是「就業中心」、沒有地址,2026-12-15
+g171101-1,171101|food,2,嘉義市實(食)物銀行服務據點,food,嘉義市實物銀行（東區）,嘉義市東區大雅路二段234巷20號,(05)2770779,無法查證,,,嘉義市只有資料集，找不到第二個官方來源；領取條件需電話確認,2026-12-15
+g171101-0,171101|food,2,嘉義市實(食)物銀行服務據點,food,嘉義市實物銀行（西區）,嘉義市西區玉康路160號,(05)2253551,無法查證,,,嘉義市只有資料集，找不到第二個官方來源；領取條件需電話確認,2026-12-15
+g28592-1442,28592|charge,2158,中央機關免費手機充電站（2017–2018）,charge,台南南小北郵局,臺南市北區西門路三段214號,,已消失,,https://data.gov.tw/dataset/5950,臺南南小北郵局不在中華郵政現行營業據點（2026-12-15 下載）；場所已不在，充電站不可能還在,2026-12-15
+g28592-589,28592|charge,2158,中央機關免費手機充電站（2017–2018）,charge,經濟部加工出口區管理處屏東分處1樓洽公區,屏東縣屏東市屏加路1號,,無法查證,,https://data.gov.tw/dataset/5950,場所仍在（或不是郵局）；充電站是否還在只能打電話或到現場,2026-12-15
+g28592-1138,28592|charge,2158,中央機關免費手機充電站（2017–2018）,charge,小港郵局,高雄市小港區小港一街1號,,無法查證,,https://data.gov.tw/dataset/5950,場所仍在（或不是郵局）；充電站是否還在只能打電話或到現場,2026-12-15
+g28592-1382,28592|charge,2158,中央機關免費手機充電站（2017–2018）,charge,台北南門郵局,臺北市中正區廣州街2號,,無法查證,,https://data.gov.tw/dataset/5950,場所仍在（或不是郵局）；充電站是否還在只能打電話或到現場,2026-12-15
+g28592-338,28592|charge,2158,中央機關免費手機充電站（2017–2018）,charge,台灣糖業博物館,高雄市橋頭區球場路3號,,無法查證,,https://data.gov.tw/dataset/5950,場所仍在（或不是郵局）；充電站是否還在只能打電話或到現場,2026-12-15
+g28592-1850,28592|charge,2158,中央機關免費手機充電站（2017–2018）,charge,高雄內惟郵局,高雄市鼓山區九如四路1020、1022號,,無法查證,,https://data.gov.tw/dataset/5950,場所仍在（或不是郵局）；充電站是否還在只能打電話或到現場,2026-12-15
+g28592-15,28592|charge,2158,中央機關免費手機充電站（2017–2018）,charge,臺中市沙鹿區戶政事務所,臺中市沙鹿區鎮政路16號,,無法查證,,https://data.gov.tw/dataset/5950,場所仍在（或不是郵局）；充電站是否還在只能打電話或到現場,2026-12-15
+g28592-315,28592|charge,2158,中央機關免費手機充電站（2017–2018）,charge,台電公司北西區處服務中心營業廳,新北市新莊區化成路135號,,無法查證,,https://data.gov.tw/dataset/5950,場所仍在（或不是郵局）；充電站是否還在只能打電話或到現場,2026-12-15
+g28592-2173,28592|charge,2158,中央機關免費手機充電站（2017–2018）,charge,鳳山中山東路郵局,高雄市鳳山區中山東路86-2號,,無法查證,,https://data.gov.tw/dataset/5950,場所仍在（或不是郵局）；充電站是否還在只能打電話或到現場,2026-12-15
+g28592-2038,28592|charge,2158,中央機關免費手機充電站（2017–2018）,charge,新店玫瑰城郵局,新北市新店區如意街112號,,無法查證,,https://data.gov.tw/dataset/5950,場所仍在（或不是郵局）；充電站是否還在只能打電話或到現場,2026-12-15
+g28592-1998,28592|charge,2158,中央機關免費手機充電站（2017–2018）,charge,郵政博物館,臺北市中正區重慶南路2段45號,,無法查證,,https://data.gov.tw/dataset/5950,場所仍在（或不是郵局）；充電站是否還在只能打電話或到現場,2026-12-15
+g28592-2187,28592|charge,2158,中央機關免費手機充電站（2017–2018）,charge,潭子加工區郵局,臺中市潭子區南二路1之1號,,無法查證,,https://data.gov.tw/dataset/5950,場所仍在（或不是郵局）；充電站是否還在只能打電話或到現場,2026-12-15
+g28592-926,28592|charge,2158,中央機關免費手機充電站（2017–2018）,charge,臺鐵局田中站候車室,彰化縣田中鎮中州路一段1號,,無法查證,,https://data.gov.tw/dataset/5950,場所仍在（或不是郵局）；充電站是否還在只能打電話或到現場,2026-12-15
+g28592-2120,28592|charge,2158,中央機關免費手機充電站（2017–2018）,charge,鼓山郵局,高雄市鼓山區臨海二路17號,,無法查證,,https://data.gov.tw/dataset/5950,場所仍在（或不是郵局）；充電站是否還在只能打電話或到現場,2026-12-15
+g28592-2174,28592|charge,2158,中央機關免費手機充電站（2017–2018）,charge,鳳山中山路郵局,高雄市鳳山區大東一路122、124號,,無法查證,,https://data.gov.tw/dataset/5950,場所仍在（或不是郵局）；充電站是否還在只能打電話或到現場,2026-12-15
+g28592-270,28592|charge,2158,中央機關免費手機充電站（2017–2018）,charge,江翠派出所,新北市板橋區吳鳳路50巷36號,,無法查證,,https://data.gov.tw/dataset/5950,場所仍在（或不是郵局）；充電站是否還在只能打電話或到現場,2026-12-15
+g28592-1639,28592|charge,2158,中央機關免費手機充電站（2017–2018）,charge,板橋大觀路郵局,新北市板橋區大觀路一段47號,,已消失,,https://data.gov.tw/dataset/5950,板橋大觀路郵局不在中華郵政現行營業據點（2026-12-15 下載）；場所已不在，充電站不可能還在,2026-12-15
+g28592-2223,28592|charge,2158,中央機關免費手機充電站（2017–2018）,charge,頭城頂埔郵局,宜蘭縣頭城鎮青雲路二段299號,,無法查證,,https://data.gov.tw/dataset/5950,場所仍在（或不是郵局）；充電站是否還在只能打電話或到現場,2026-12-15
+g28592-1689,28592|charge,2158,中央機關免費手機充電站（2017–2018）,charge,虎尾圓環郵局,雲林縣虎尾鎮光復路387號,,無法查證,,https://data.gov.tw/dataset/5950,場所仍在（或不是郵局）；充電站是否還在只能打電話或到現場,2026-12-15
+g28592-481,28592|charge,2158,中央機關免費手機充電站（2017–2018）,charge,台電公司第三核能發電廠,屏東縣恆春鎮大光路79-64號,,無法查證,,https://data.gov.tw/dataset/5950,場所仍在（或不是郵局）；充電站是否還在只能打電話或到現場,2026-12-15
+g28592-2083,28592|charge,2158,中央機關免費手機充電站（2017–2018）,charge,楊梅幼工郵局,桃園市楊梅區獅二路2號,,無法查證,,https://data.gov.tw/dataset/5950,場所仍在（或不是郵局）；充電站是否還在只能打電話或到現場,2026-12-15
+g28592-2066,28592|charge,2158,中央機關免費手機充電站（2017–2018）,charge,新莊思源路郵局,新北市新莊區思源路213號,,無法查證,,https://data.gov.tw/dataset/5950,場所仍在（或不是郵局）；充電站是否還在只能打電話或到現場,2026-12-15
+g28592-1090,28592|charge,2158,中央機關免費手機充電站（2017–2018）,charge,士林社新里郵局,臺北市士林區延平北路六段197號,,無法查證,,https://data.gov.tw/dataset/5950,場所仍在（或不是郵局）；充電站是否還在只能打電話或到現場,2026-12-15
+g53473-1,53473|jobs,17,臺南市就業服務據點,jobs,官田就業服務台,臺南市官田區工業路21號,"(06)6990302
+(06)6990370",無法查證,,,臺中、臺南官方網站與資料從國外連不上（robots／逾時），需要在台灣上網或打電話,2026-12-15
+g53473-3,53473|jobs,17,臺南市就業服務據點,jobs,新市就業服務台,臺南市新市區新市里中興街12號,"(06)5892322
+(06)5892325",無法查證,,,臺中、臺南官方網站與資料從國外連不上（robots／逾時），需要在台灣上網或打電話,2026-12-15
+g53473-11,53473|jobs,17,臺南市就業服務據點,jobs,北區就業服務台,臺南市北區成功路238巷7號,(06)2110711,無法查證,,,臺中、臺南官方網站與資料從國外連不上（robots／逾時），需要在台灣上網或打電話,2026-12-15
+g63250-0,63250|jobs,1,嘉義市就業服務據點,jobs,嘉義就業中心,嘉義市興業東路267號,(05)2240656,無法查證,,,臺中、臺南官方網站與資料從國外連不上（robots／逾時），需要在台灣上網或打電話,2026-12-15
+g83682-24,83682|jobs,26,臺中市政府就業服務據點,jobs,臺中市太平就業服務台,臺中市太平區中平路144號,(04)22799570,無法查證,,,臺中、臺南官方網站與資料從國外連不上（robots／逾時），需要在台灣上網或打電話,2026-12-15
+g83682-8,83682|jobs,26,臺中市政府就業服務據點,jobs,臺中市大甲就業服務台,臺中市大甲區民權路52號,(04)26801493,無法查證,,,臺中、臺南官方網站與資料從國外連不上（robots／逾時），需要在台灣上網或打電話,2026-12-15
+g83682-19,83682|jobs,26,臺中市政府就業服務據點,jobs,臺中市大安就業服務台,臺中市大安區中山南路356號,(04)26714034,無法查證,,,臺中、臺南官方網站與資料從國外連不上（robots／逾時），需要在台灣上網或打電話,2026-12-15
+g83868-29,83868|food,33,臺中市實(食)物銀行,food,社團法人台中市慈德急難關懷協會,臺中市西屯區大墩十九街82號,(04)23251734,無法查證,,,臺中、臺南官方網站與資料從國外連不上（robots／逾時），需要在台灣上網或打電話,2026-12-15
+g83868-24,83868|food,33,臺中市實(食)物銀行,food,草湳社區發展協會,臺中市梧棲區自強二街61號,0928389692,無法查證,,,臺中、臺南官方網站與資料從國外連不上（robots／逾時），需要在台灣上網或打電話,2026-12-15
+g83868-16,83868|food,33,臺中市實(食)物銀行,food,台中市和平區財團法人原住民深耕德瑪汶協會,臺中市和平區東崎路一段46之5號,(04)25911550,無法查證,,,臺中、臺南官方網站與資料從國外連不上（robots／逾時），需要在台灣上網或打電話,2026-12-15
+g91950-9,91950|food,13,臺中市食物銀行聯盟店,food,沙鹿玉皇殿,臺中市沙鹿區四平街123號,(04)26625184,無法查證,,,臺中、臺南官方網站與資料從國外連不上（robots／逾時），需要在台灣上網或打電話,2026-12-15
+g91950-8,91950|food,13,臺中市食物銀行聯盟店,food,社團法人臺中市大肚區禾楓慈善老人關懷協會,臺中市大肚區南榮路433巷36號,(04)26930088,無法查證,,,臺中、臺南官方網站與資料從國外連不上（robots／逾時），需要在台灣上網或打電話,2026-12-15
+g95723-14,95723|food,30,嘉義市愛心待用店家,food,晨間廚房嘉義民生店,嘉義市民生南路561號,(05)2830226,無法查證,,,嘉義市只有資料集，找不到第二個官方來源；領取條件需電話確認,2026-12-15
+g95723-2,95723|food,30,嘉義市愛心待用店家,food,花蓮一品香,嘉義市中興路442號,(05)2837298,無法查證,,,嘉義市只有資料集，找不到第二個官方來源；領取條件需電話確認,2026-12-15
+g95723-21,95723|food,30,嘉義市愛心待用店家,food,晨間廚房嘉義自強店,嘉義市自強街38號,(05)2356799,無法查證,,,嘉義市只有資料集，找不到第二個官方來源；領取條件需電話確認,2026-12-15
+n14039080113,osm|charge,5,OpenStreetMap,charge,,,,無法查證,,https://www.openstreetmap.org/node/14039080113,只有 OSM（最後編輯 2026-07-22），沒有官方名冊可對照，需實地確認,2026-12-15
+n14048269701,osm|charge,5,OpenStreetMap,charge,,,,無法查證,,https://www.openstreetmap.org/node/14048269701,只有 OSM（最後編輯 2026-12-13），沒有官方名冊可對照，需實地確認,2026-12-15
+n6178172885,osm|food,3,OpenStreetMap,food,佛教正德醫院愛心廚房(三民),,,無法查證,,https://www.openstreetmap.org/node/6178172885,只有 OSM（最後編輯 2019-01-02），沒有官方名冊可對照，需實地確認,2026-12-15
+n8331301326,osm|food,3,OpenStreetMap,food,,,,無法查證,,https://www.openstreetmap.org/node/8331301326,只有 OSM（最後編輯 2021-01-17），沒有官方名冊可對照，需實地確認,2026-12-15
+n10770792238,osm|hygiene,5903,OpenStreetMap,hygiene,,,,可用,,https://www.openstreetmap.org/node/10770792238 ; https://data.gov.tw/dataset/138798,臺北市河濱廁所資料 13 公尺內,2026-12-15
+n2376929953,osm|hygiene,5903,OpenStreetMap,hygiene,,,,可用,,https://www.openstreetmap.org/node/2376929953 ; https://data.gov.tw/dataset/138798,臺北市公廁點位 39 公尺內（松山文創園區）,2026-12-15
+n3307115167,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/node/3307115167,只有 OSM（最後編輯 2025-07-17），沒有官方名冊可對照，需實地確認,2026-12-15
+n12635186118,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/node/12635186118,只有 OSM（最後編輯 2025-03-04），沒有官方名冊可對照，需實地確認,2026-12-15
+n3885280935,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/node/3885280935,只有 OSM（最後編輯 2015-12-09），沒有官方名冊可對照，需實地確認,2026-12-15
+w1466963397,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/way/1466963397,只有 OSM（最後編輯 2026-01-14），沒有官方名冊可對照，需實地確認,2026-12-15
+n12064966844,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/node/12064966844,只有 OSM（最後編輯 2024-07-20），沒有官方名冊可對照，需實地確認,2026-12-15
+w1115117373,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/way/1115117373,只有 OSM（最後編輯 2022-11-18），沒有官方名冊可對照，需實地確認,2026-12-15
+w673923457,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/way/673923457,只有 OSM（最後編輯 2023-05-09），沒有官方名冊可對照，需實地確認,2026-12-15
+n4304609803,osm|hygiene,5903,OpenStreetMap,hygiene,廁所,,,無法查證,,https://www.openstreetmap.org/node/4304609803,只有 OSM（最後編輯 2024-05-01），沒有官方名冊可對照，需實地確認,2026-12-15
+n9700723403,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/node/9700723403,只有 OSM（最後編輯 2022-04-28），沒有官方名冊可對照，需實地確認,2026-12-15
+n2852358130,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/node/2852358130,只有 OSM（最後編輯 2014-05-12），沒有官方名冊可對照，需實地確認,2026-12-15
+w1543002888,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/way/1543002888,只有 OSM（最後編輯 2026-07-22），沒有官方名冊可對照，需實地確認,2026-12-15
+n12829701632,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/node/12829701632,只有 OSM（最後編輯 2025-05-12），沒有官方名冊可對照，需實地確認,2026-12-15
+n13961587613,osm|hygiene,5903,OpenStreetMap,hygiene,,,,可用,,https://www.openstreetmap.org/node/13961587613 ; https://data.gov.tw/dataset/138798,臺北市公廁點位 30 公尺內（中油林森北路站）,2026-12-15
+w1024487631,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/way/1024487631,只有 OSM（最後編輯 2023-12-01），沒有官方名冊可對照，需實地確認,2026-12-15
+w1177544131,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/way/1177544131,只有 OSM（最後編輯 2023-05-30），沒有官方名冊可對照，需實地確認,2026-12-15
+n3186194984,osm|hygiene,5903,OpenStreetMap,hygiene,,,,可用,,https://www.openstreetmap.org/node/3186194984 ; https://data.gov.tw/dataset/138798,臺北市公廁點位 33 公尺內（市政府轉運站）,2026-12-15
+w1253287069,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/way/1253287069,只有 OSM（最後編輯 2024-02-21），沒有官方名冊可對照，需實地確認,2026-12-15
+w492346305,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/way/492346305,只有 OSM（最後編輯 2023-05-09），沒有官方名冊可對照，需實地確認,2026-12-15
+n4605284304,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/node/4605284304,只有 OSM（最後編輯 2017-05-26），沒有官方名冊可對照，需實地確認,2026-12-15
+w1563950778,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/way/1563950778,只有 OSM（最後編輯 2026-10-01），沒有官方名冊可對照，需實地確認,2026-12-15
+w217447764,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/way/217447764,只有 OSM（最後編輯 2013-04-14），沒有官方名冊可對照，需實地確認,2026-12-15
+n4948167032,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/node/4948167032,只有 OSM（最後編輯 2017-07-03），沒有官方名冊可對照，需實地確認,2026-12-15
+w312016579,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/way/312016579,只有 OSM（最後編輯 2014-11-10），沒有官方名冊可對照，需實地確認,2026-12-15
+n14227139133,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/node/14227139133,只有 OSM（最後編輯 2026-09-28），沒有官方名冊可對照，需實地確認,2026-12-15
+n5867150652,osm|hygiene,5903,OpenStreetMap,hygiene,紀州庵新館公廁,,,無法查證,,https://www.openstreetmap.org/node/5867150652,只有 OSM（最後編輯 2025-05-01），沒有官方名冊可對照，需實地確認,2026-12-15
+w1359332981,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/way/1359332981,只有 OSM（最後編輯 2025-02-12），沒有官方名冊可對照，需實地確認,2026-12-15
+w260052689,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/way/260052689,只有 OSM（最後編輯 2023-05-09），沒有官方名冊可對照，需實地確認,2026-12-15
+w662864265,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/way/662864265,只有 OSM（最後編輯 2025-04-07），沒有官方名冊可對照，需實地確認,2026-12-15
+w517054850,osm|hygiene,5903,OpenStreetMap,hygiene,男廁所,,,無法查證,,https://www.openstreetmap.org/way/517054850,只有 OSM（最後編輯 2021-01-07），沒有官方名冊可對照，需實地確認,2026-12-15
+n5313112284,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/node/5313112284,只有 OSM（最後編輯 2017-12-31），沒有官方名冊可對照，需實地確認,2026-12-15
+n2801443124,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/node/2801443124,只有 OSM（最後編輯 2014-04-19），沒有官方名冊可對照，需實地確認,2026-12-15
+n10578320841,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/node/10578320841,只有 OSM（最後編輯 2024-03-19），沒有官方名冊可對照，需實地確認,2026-12-15
+n3488558869,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/node/3488558869,只有 OSM（最後編輯 2019-01-04），沒有官方名冊可對照，需實地確認,2026-12-15
+n13568634095,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/node/13568634095,只有 OSM（最後編輯 2026-02-16），沒有官方名冊可對照，需實地確認,2026-12-15
+n6437440238,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/node/6437440238,只有 OSM（最後編輯 2026-11-13），沒有官方名冊可對照，需實地確認,2026-12-15
+w1074392967,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/way/1074392967,只有 OSM（最後編輯 2023-05-09），沒有官方名冊可對照，需實地確認,2026-12-15
+w1069965414,osm|hygiene,5903,OpenStreetMap,hygiene,,,,無法查證,,https://www.openstreetmap.org/way/1069965414,只有 OSM（最後編輯 2022-06-15），沒有官方名冊可對照，需實地確認,2026-12-15
+n13276986157,osm|jobs,23,OpenStreetMap,jobs,東南亞集團 專辦外勞 台南分公司,,,不符,,https://www.openstreetmap.org/node/13276986157,私人外勞仲介公司，不是免費就業服務（OSM 標籤可查）,2026-12-15
+n5369194674,osm|jobs,23,OpenStreetMap,jobs,基隆就業中心,基隆市中正區中正路102,+886 2 2422 5263,無法查證,,https://www.openstreetmap.org/node/5369194674,只有 OSM（最後編輯 2026-07-19），沒有官方名冊可對照，需實地確認,2026-12-15
+n5769267400,osm|jobs,23,OpenStreetMap,jobs,淡水就業服務站,,,無法查證,,https://www.openstreetmap.org/node/5769267400,只有 OSM（最後編輯 2018-07-19），沒有官方名冊可對照，需實地確認,2026-12-15
+w312549008,osm|shelter,15,OpenStreetMap,shelter,介達國小,台東縣金峰鄉105,,不符,,https://www.openstreetmap.org/way/312549008,學校兼防災避難所，不是安全住所（OSM 標籤可查）,2026-12-15
+w490436435,osm|shelter,15,OpenStreetMap,shelter,金門縣烈嶼鄉黃埔村辦公處,金門縣烈嶼鄉45,,不符,,https://www.openstreetmap.org/way/490436435,村辦公處兼防災避難所，不是安全住所（OSM 標籤可查）,2026-12-15
+n14053545147,osm|social,190,OpenStreetMap,social,家屬休息室,,,不符,,https://www.openstreetmap.org/node/14053545147,殯儀館的家屬休息室，不是社福服務（OSM 標籤可查）,2026-12-15
+n4891252380,osm|social,190,OpenStreetMap,social,高雄市政府社會局陽光家園,高雄市苓雅區四維三路2,,無法查證,,https://www.openstreetmap.org/node/4891252380,只有 OSM（最後編輯 2026-06-10），沒有官方名冊可對照，需實地確認,2026-12-15
+w1238803090,osm|social,190,OpenStreetMap,social,台南市私立佳里奇美綜合長照機構,,,不符,,https://www.openstreetmap.org/way/1238803090,長照機構（day_care），只服務長者，規則 9 不收（OSM 標籤可查）,2026-12-15
+n9725910127,osm|social,190,OpenStreetMap,social,蘆竹錸工廠日間照護中心,桃園市蘆竹區錦溪路125,,不符,,https://www.openstreetmap.org/node/9725910127,長者日間照護（ambulatory_care），規則 9 不收（OSM 標籤可查）,2026-12-15
+n9049987657,osm|social,190,OpenStreetMap,social,財團法人伊甸社會福利基金會,臺中市北區館前路19號,+886 (04)23232510分機200至205,無法查證,,https://www.openstreetmap.org/node/9049987657,只有 OSM（最後編輯 2026-03-16），沒有官方名冊可對照，需實地確認,2026-12-15
+w734732306,osm|social,190,OpenStreetMap,social,中壢婦幼館,桃園市中壢區正大街55,,不符,,https://www.openstreetmap.org/way/734732306,婦幼館（childrens_centre），只服務兒童婦女（OSM 標籤可查）,2026-12-15
+n9411693039,osm|social,190,OpenStreetMap,social,金色年代長照機構,桃園市中壢區立和路58巷66,,不符,,https://www.openstreetmap.org/node/9411693039,長照機構（ambulatory_care）（OSM 標籤可查）,2026-12-15
+n4125248435,osm|water,3065,OpenStreetMap,water,屏東縣內埔戶政事務所,,,無法查證,,https://www.openstreetmap.org/node/4125248435,只有 OSM（最後編輯 2026-07-21），沒有官方名冊可對照，需實地確認,2026-12-15
+n12679363921,osm|water,3065,OpenStreetMap,water,,,,無法查證,,https://www.openstreetmap.org/node/12679363921,只有 OSM（最後編輯 2025-03-19），沒有官方名冊可對照，需實地確認,2026-12-15
+n3826161677,osm|water,3065,OpenStreetMap,water,,,,無法查證,,https://www.openstreetmap.org/node/3826161677,只有 OSM（最後編輯 2016-06-06），沒有官方名冊可對照，需實地確認,2026-12-15
+n3914132280,osm|water,3065,OpenStreetMap,water,,,,無法查證,,https://www.openstreetmap.org/node/3914132280,只有 OSM（最後編輯 2019-01-25），沒有官方名冊可對照，需實地確認,2026-12-15
+n5696806673,osm|water,3065,OpenStreetMap,water,賀眾牌,,,無法查證,,https://www.openstreetmap.org/node/5696806673,只有 OSM（最後編輯 2026-07-19），沒有官方名冊可對照，需實地確認,2026-12-15
+n6395708590,osm|water,3065,OpenStreetMap,water,賀眾,,,無法查證,,https://www.openstreetmap.org/node/6395708590,只有 OSM（最後編輯 2019-04-10），沒有官方名冊可對照，需實地確認,2026-12-15
+n6817963043,osm|water,3065,OpenStreetMap,water,,,,無法查證,,https://www.openstreetmap.org/node/6817963043,只有 OSM（最後編輯 2019-09-23），沒有官方名冊可對照，需實地確認,2026-12-15
+n4135175785,osm|water,3065,OpenStreetMap,water,minicook 迷你庫兒童食育工作室,,,無法查證,,https://www.openstreetmap.org/node/4135175785,只有 OSM（最後編輯 2019-08-23），沒有官方名冊可對照，需實地確認,2026-12-15
+n4193087054,osm|water,3065,OpenStreetMap,water,陳建中,,,無法查證,,https://www.openstreetmap.org/node/4193087054,只有 OSM（最後編輯 2024-02-20），沒有官方名冊可對照，需實地確認,2026-12-15
+n4258351354,osm|water,3065,OpenStreetMap,water,偉志,,,無法查證,,https://www.openstreetmap.org/node/4258351354,只有 OSM（最後編輯 2024-02-20），沒有官方名冊可對照，需實地確認,2026-12-15
+n3842207765,osm|water,3065,OpenStreetMap,water,,,,無法查證,,https://www.openstreetmap.org/node/3842207765,只有 OSM（最後編輯 2016-06-06），沒有官方名冊可對照，需實地確認,2026-12-15
+n4214955255,osm|water,3065,OpenStreetMap,water,,,,無法查證,,https://www.openstreetmap.org/node/4214955255,只有 OSM（最後編輯 2026-10-27），沒有官方名冊可對照，需實地確認,2026-12-15
+n6395526477,osm|water,3065,OpenStreetMap,water,賀眾,,,無法查證,,https://www.openstreetmap.org/node/6395526477,只有 OSM（最後編輯 2019-04-10），沒有官方名冊可對照，需實地確認,2026-12-15
+n3858737723,osm|water,3065,OpenStreetMap,water,,,,無法查證,,https://www.openstreetmap.org/node/3858737723,只有 OSM（最後編輯 2017-01-06），沒有官方名冊可對照，需實地確認,2026-12-15
+n6130570533,osm|water,3065,OpenStreetMap,water,博愛國小總務處,,+886 2 2345 0616,無法查證,,https://www.openstreetmap.org/node/6130570533 ; https://data.gov.tw/dataset/128640,存在：臺北市直飲臺（博愛國小，正常）；但在校園內，開放 8–18 時，一般人能否進入待實地確認,2026-12-15
+n12462664897,osm|water,3065,OpenStreetMap,water,,,,無法查證,,https://www.openstreetmap.org/node/12462664897,只有 OSM（最後編輯 2025-04-08），沒有官方名冊可對照，需實地確認,2026-12-15
+n3842237950,osm|water,3065,OpenStreetMap,water,,,,無法查證,,https://www.openstreetmap.org/node/3842237950,只有 OSM（最後編輯 2016-08-01），沒有官方名冊可對照，需實地確認,2026-12-15
+n4039322876,osm|water,3065,OpenStreetMap,water,,,,無法查證,,https://www.openstreetmap.org/node/4039322876,只有 OSM（最後編輯 2019-08-21），沒有官方名冊可對照，需實地確認,2026-12-15
+n4177730473,osm|water,3065,OpenStreetMap,water,,,,無法查證,,https://www.openstreetmap.org/node/4177730473,只有 OSM（最後編輯 2019-08-21），沒有官方名冊可對照，需實地確認,2026-12-15
+n6395689359,osm|water,3065,OpenStreetMap,water,賀眾,,,無法查證,,https://www.openstreetmap.org/node/6395689359,只有 OSM（最後編輯 2019-04-10），沒有官方名冊可對照，需實地確認,2026-12-15
+n12118065049,osm|water,3065,OpenStreetMap,water,,,,無法查證,,https://www.openstreetmap.org/node/12118065049,只有 OSM（最後編輯 2024-08-18），沒有官方名冊可對照，需實地確認,2026-12-15
+n3981411558,osm|water,3065,OpenStreetMap,water,,,,無法查證,,https://www.openstreetmap.org/node/3981411558,只有 OSM（最後編輯 2024-02-20），沒有官方名冊可對照，需實地確認,2026-12-15
+n5990055921,osm|water,3065,OpenStreetMap,water,賀眾,,,無法查證,,https://www.openstreetmap.org/node/5990055921,只有 OSM（最後編輯 2019-04-10），沒有官方名冊可對照，需實地確認,2026-12-15
+n4089366443,osm|water,3065,OpenStreetMap,water,,,,無法查證,,https://www.openstreetmap.org/node/4089366443,只有 OSM（最後編輯 2019-08-23），沒有官方名冊可對照，需實地確認,2026-12-15
+n1493009620,osm|water,3065,OpenStreetMap,water,,,,無法查證,,https://www.openstreetmap.org/node/1493009620,只有 OSM（最後編輯 2017-09-07），沒有官方名冊可對照，需實地確認,2026-12-15
+n6130571577,osm|water,3065,OpenStreetMap,water,臺北大眾捷運股份有限公司,,+886 2 2181 2345#8674,可用,,https://www.openstreetmap.org/node/6130571577 ; https://data.gov.tw/dataset/128640,臺北市直飲臺 11 公尺內（捷運三重國小站，正常、24 小時）,2026-12-15
+n4750058867,osm|water,3065,OpenStreetMap,water,,,,無法查證,,https://www.openstreetmap.org/node/4750058867,只有 OSM（最後編輯 2018-05-05），沒有官方名冊可對照，需實地確認,2026-12-15
+n13255667301,osm|water,3065,OpenStreetMap,water,,,,無法查證,,https://www.openstreetmap.org/node/13255667301,只有 OSM（最後編輯 2025-10-25），沒有官方名冊可對照，需實地確認,2026-12-15

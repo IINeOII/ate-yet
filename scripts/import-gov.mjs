@@ -44,7 +44,20 @@ const DISTRICT = (addr) => (cleanAddress(addr).match(/^..[市縣](.{1,3}?[區鄉
 const CITY_BOX = { 臺北市: AREAS.台北, 新北市: AREAS.新北, 桃園市: AREAS.桃園, 臺中市: AREAS.台中, 臺南市: AREAS.台南, 高雄市: AREAS.高雄 };
 const inBox = (v, box) => box && v.lat >= box[0] && v.lat <= box[2] && v.lng >= box[1] && v.lng <= box[3];
 
-async function readLookup(file) {
+// strictDistrict：地址比對時，OSM 那一筆一定要標明是同一個區（不同區常有同名道路）
+export const unique = (list, address, strictDistrict) => {
+  const box = CITY_BOX[CITY(address)];
+  if (!box) return null; // 不知道城市範圍就不比對，寧可列為待補
+  const d = DISTRICT(address);
+  const hits = (list || []).filter((v) => inBox(v, box) && (v.district ? v.district === d : !strictDistrict));
+  // 同名或同地址卻在不同地方（例如連鎖機構、不同區的同名道路）就不猜
+  if (!hits.length) return null;
+  const far = hits.some((h) => Math.hypot(h.lat - hits[0].lat, h.lng - hits[0].lng) > 0.002);
+  return far ? null : [hits[0].lat, hits[0].lng];
+};
+
+
+export async function readLookup(file) {
   const byAddr = new Map(), byName = new Map();
   if (!file || !fs.existsSync(file)) return { byAddr, byName, size: 0 };
   let size = 0;
@@ -143,18 +156,6 @@ export async function importGov({ offline, cache, lookupFile, manualFile = path.
   // 有座標的地址先記下來，讓沒有座標的同地址資料可以借用
   const known = new Map();
   for (const r of raw) if (r.given) known.set(addrKey(r.address), r.given);
-
-  // strictDistrict：地址比對時，OSM 那一筆一定要標明是同一個區（不同區常有同名道路）
-  const unique = (list, address, strictDistrict) => {
-    const box = CITY_BOX[CITY(address)];
-    if (!box) return null; // 不知道城市範圍就不比對，寧可列為待補
-    const d = DISTRICT(address);
-    const hits = (list || []).filter((v) => inBox(v, box) && (v.district ? v.district === d : !strictDistrict));
-    // 同名或同地址卻在不同地方（例如連鎖機構、不同區的同名道路）就不猜
-    if (!hits.length) return null;
-    const far = hits.some((h) => Math.hypot(h.lat - hits[0].lat, h.lng - hits[0].lng) > 0.002);
-    return far ? null : [hits[0].lat, hits[0].lng];
-  };
 
   const places = [], unresolved = [], how = {};
   const seen = new Map();
