@@ -1,0 +1,18 @@
+{
+  "id": "125392",
+  "title": "新北市政府實物銀行社福中心分行及領用站聯絡資訊",
+  "publisher": "",
+  "license": "1",
+  "updated": "2026-09-10 09:44:03",
+  "resources": [
+    {
+      "url": "https://data.ntpc.gov.tw/api/datasets/fbcc2a46-c8de-489c-92d2-c614a793e76f/csv/file",
+      "format": "CSV",
+      "description": "新北市政府實物銀行社福中心分行及領用站聯絡資訊_1150909版",
+      "encoding": "UTF-8"
+    }
+  ],
+  "picked": "https://data.ntpc.gov.tw/api/datasets/fbcc2a46-c8de-489c-92d2-c614a793e76f/csv/file",
+  "encoding": "utf-8-bom",
+  "rows": 56
+}

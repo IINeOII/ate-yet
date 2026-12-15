@@ -1,0 +1,30 @@
+{
+  "id": "147413",
+  "title": "桃園市安家實物銀行服務據點",
+  "publisher": "",
+  "license": "1",
+  "updated": "2026-12-13 10:11:43",
+  "resources": [
+    {
+      "url": "https://opendata.tycg.gov.tw/api/dataset/84538865-e969-42a2-9b27-3ae0cba50acf/resource/3b5b14bc-d07a-43b3-9fa7-52423c40265e/download",
+      "format": "CSV",
+      "description": "112年安家實物銀行服務據點基本資料",
+      "encoding": "BIG5"
+    },
+    {
+      "url": "https://opendata.tycg.gov.tw/api/dataset/84538865-e969-42a2-9b27-3ae0cba50acf/resource/c334a3bb-71f4-4744-a2b2-7675b7907b21/download",
+      "format": "CSV",
+      "description": "114年安家實物銀行服務據點基本資料",
+      "encoding": "BIG5"
+    },
+    {
+      "url": "https://opendata.tycg.gov.tw/api/dataset/84538865-e969-42a2-9b27-3ae0cba50acf/resource/84cbc6ba-505f-4fb2-8371-c9c65f753e65/download",
+      "format": "CSV",
+      "description": "115年安家實物銀行服務據點基本資料",
+      "encoding": "BIG5"
+    }
+  ],
+  "picked": "https://opendata.tycg.gov.tw/api/dataset/84538865-e969-42a2-9b27-3ae0cba50acf/resource/84cbc6ba-505f-4fb2-8371-c9c65f753e65/download",
+  "encoding": "big5",
+  "rows": 28
+}

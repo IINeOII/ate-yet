@@ -1,0 +1,18 @@
+{
+  "id": "121332",
+  "title": "臺北市愛心餐食_愛心餐食補給站",
+  "publisher": "",
+  "license": "1",
+  "updated": "2026-10-13 20:02:56",
+  "resources": [
+    {
+      "url": "https://data.taipei/api/dataset/902ce3ff-75c6-4ad3-bcf4-562c23bc16a6/resource/bdc841eb-e8c8-41ee-abfc-1e198a96e905/download",
+      "format": "CSV",
+      "description": "臺北市愛心餐食補給站",
+      "encoding": "UTF-8"
+    }
+  ],
+  "picked": "https://data.taipei/api/dataset/902ce3ff-75c6-4ad3-bcf4-562c23bc16a6/resource/bdc841eb-e8c8-41ee-abfc-1e198a96e905/download",
+  "encoding": "utf-8-bom",
+  "rows": 13
+}

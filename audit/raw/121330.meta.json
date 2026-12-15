@@ -1,0 +1,18 @@
+{
+  "id": "121330",
+  "title": "臺北市街友服務_街友中途之家暨盥洗服務據點",
+  "publisher": "",
+  "license": "1",
+  "updated": "2026-10-13 20:02:53",
+  "resources": [
+    {
+      "url": "https://data.taipei/api/dataset/ae286d1f-5fe5-4aab-bf2a-d54e93bf6505/resource/45bc8cd5-2cff-4386-9f67-f7c6105aec54/download",
+      "format": "CSV",
+      "description": "臺北市街友中途之家暨盥洗服務據點",
+      "encoding": "UTF-8"
+    }
+  ],
+  "picked": "https://data.taipei/api/dataset/ae286d1f-5fe5-4aab-bf2a-d54e93bf6505/resource/45bc8cd5-2cff-4386-9f67-f7c6105aec54/download",
+  "encoding": "utf-8-bom",
+  "rows": 11
+}

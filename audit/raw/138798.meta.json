@@ -1,0 +1,18 @@
+{
+  "id": "138798",
+  "title": "臺北市公廁點位資訊",
+  "publisher": "",
+  "license": "1",
+  "updated": "2026-11-26 16:43:43",
+  "resources": [
+    {
+      "url": "https://data.taipei/api/dataset/ca205b54-a06f-4d84-894c-d6ab5079ce79/resource/9e0e6ad4-b9f9-4810-8551-0cffd1b915b3/download",
+      "format": "CSV",
+      "description": "臺北市公廁點位資訊",
+      "encoding": "UTF-8"
+    }
+  ],
+  "picked": "https://data.taipei/api/dataset/ca205b54-a06f-4d84-894c-d6ab5079ce79/resource/9e0e6ad4-b9f9-4810-8551-0cffd1b915b3/download",
+  "encoding": "utf-8-bom",
+  "rows": 1536
+}

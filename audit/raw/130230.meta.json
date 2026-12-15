@@ -1,0 +1,18 @@
+{
+  "id": "130230",
+  "title": "臺北市公共場所飲水機資訊",
+  "publisher": "",
+  "license": "1",
+  "updated": "2026-10-13 20:03:12",
+  "resources": [
+    {
+      "url": "https://data.taipei/api/dataset/f158e1bc-8400-44c2-a93a-e09361ddb7f5/resource/52538305-ed23-490c-8f67-3efff2d777c3/download",
+      "format": "CSV",
+      "description": "臺北市公共場所飲水機資訊",
+      "encoding": "BIG5"
+    }
+  ],
+  "picked": "https://data.taipei/api/dataset/f158e1bc-8400-44c2-a93a-e09361ddb7f5/resource/52538305-ed23-490c-8f67-3efff2d777c3/download",
+  "encoding": "big5",
+  "rows": 144
+}
