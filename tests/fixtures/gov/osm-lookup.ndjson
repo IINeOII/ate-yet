@@ -5,3 +5,4 @@
 {"type": "node", "id": 105, "lat": 25.1, "lon": 121.55, "name": "廣安居"}
 {"type": "node", "id": 106, "lat": 24.98, "lon": 121.42, "addr": "府中路30號"}
 {"type": "node", "id": 107, "lat": 25.03, "lon": 121.86, "addr": "中正路18號", "district": "雙溪區"}
+{"type": "node", "id": 108, "lat": 24.1149, "lon": 120.6512, "addr": "復興北路509號", "district": "南區"}

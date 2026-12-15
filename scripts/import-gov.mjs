@@ -170,9 +170,10 @@ export async function importGov({ offline, cache, lookupFile, manualFile = path.
     const k = addrKey(r.address);
     let c = null, via = "";
     if (manual.has(k)) { c = manual.get(k); via = "人工確認"; }
+    // OSM 同地址優先於資料集座標：對照中華郵政座標，誤差中位數 13 m 對 16 m、300 公尺外 9.4% 對 10.5%（ADR 0003）
+    else if ((c = unique(lookup.byAddr.get(addrTail(r.address)), r.address, true))) via = "OSM 地址";
     else if (r.given) { c = r.given; via = "資料集座標"; }
     else if (known.has(k)) { c = known.get(k); via = "同地址的其他資料"; }
-    else if ((c = unique(lookup.byAddr.get(addrTail(r.address)), r.address, true))) via = "OSM 地址";
     else if ((c = unique(lookup.byName.get(nameKey(r.name)), r.address, false))) via = "OSM 同名地點";
     if (!c || !inTaiwan(...c)) {
       if (!unresolved.some((u) => u.name === r.name && u.address === cleanAddress(r.address))) unresolved.push({ source: r.source, name: r.name, address: cleanAddress(r.address) });

@@ -54,7 +54,12 @@ test.describe("政府開放資料", () => {
     expect(byName(r, "社團法人台灣芒草心慈善協會淋浴服務據點-香香澡堂")).toMatchObject({ a: 25.0339, o: 121.4995 }); // sources/coords.csv
     expect(byName(r, "新北市土城社會福利服務中心")).toMatchObject({ a: 24.9823 }); // OSM 地址：排除高雄、雙溪區的同名路
     expect(byName(r, "新北市板橋區公所")).toMatchObject({ a: 25.0128 }); // OSM 名稱
-    expect(r.how).toMatchObject({ 資料集座標: 5, 同地址的其他資料: 2, 人工確認: 1, "OSM 地址": 1, "OSM 同名地點": 1 });
+    expect(r.how).toMatchObject({ 資料集座標: 4, 同地址的其他資料: 2, 人工確認: 1, "OSM 地址": 2, "OSM 同名地點": 1 });
+  });
+
+  test("資料集有座標、OSM 也有同地址時，用 OSM 的（對照中華郵政座標比較準，ADR 0003）", async () => {
+    const r = await run();
+    expect(byName(r, "測試關懷協會食物銀行")).toMatchObject({ a: 24.1149, o: 120.6512 }); // 資料集寫 24.115333, 120.650005
   });
 
   test("地址比對一定要對上同一個區：沒標區、或別區的同名道路都不採用", async () => {
