@@ -1,0 +1,47 @@
+# 抽核「免費資源此刻能不能用」：在 GitHub 的機器上（連得到已發佈網站、data.gov.tw、OSM API）準備查證材料，
+# 把結果提交回同一個分支的 audit/ 資料夾。方法見 audit/README.md。
+# 開發環境連不到這些網站（CONSTRAINTS.md C10），所以和「查看政府資料集」一樣讓 GitHub 跑。
+#
+# 用法：改 audit/request.txt（要跑哪些步驟、要另外下載哪些資料集），推到 claude/ 或 audit/ 開頭的分支。
+name: 抽核免費資源
+on:
+  push:
+    branches: ["claude/**", "audit/**"]
+    paths: ["audit/request.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 準備查證材料
+        run: |
+          steps="$(grep '^steps:' audit/request.txt | cut -d: -f2-)"
+          ids="$(grep '^datasets:' audit/request.txt | cut -d: -f2-)"
+          for s in $steps; do
+            case "$s" in
+              frame|sample|osm-now) node scripts/audit.mjs "$s" ;;
+              datasets) PROBE_ALL=1 node scripts/probe-gov.mjs --save audit/raw $ids > audit/raw.log 2>&1 || true; tail -5 audit/raw.log ;;
+            esac
+          done
+      - name: 把結果提交回分支
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add audit
+          git diff --cached --quiet && exit 0
+          git commit -m "抽核材料（自動產生）"
+          git pull --rebase && git push
