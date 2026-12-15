@@ -30,10 +30,10 @@ jobs:
         run: |
           steps="$(grep '^steps:' audit/request.txt | cut -d: -f2-)"
           ids="$(grep '^datasets:' audit/request.txt | cut -d: -f2-)"
-          for s in $steps; do
+          mkdir -p audit/raw; for s in $steps; do
             case "$s" in
               frame|sample|osm-now) node scripts/audit.mjs "$s" ;;
-              datasets) PROBE_ALL=1 node scripts/probe-gov.mjs --save audit/raw $ids > audit/raw.log 2>&1 || true; tail -5 audit/raw.log ;;
+              datasets) PROBE_ALL=1 node scripts/probe-gov.mjs --save audit/raw $ids > /tmp/raw.log 2>&1 || true; tail -5 /tmp/raw.log ;;
             esac
           done
       - name: 把結果提交回分支
