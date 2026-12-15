@@ -26,6 +26,13 @@ const lookup = await readLookup(lookupFile);
 const res = { 資料集座標: [], "OSM 同地址": [], "OSM 同名稱": [] };
 let n = 0;
 const both = []; // 資料集座標和 OSM 地址都有時，兩者誰比較準
+// 三種順序，每筆最後採用哪個座標
+const ORDERS = {
+  "A 現行：資料集座標優先": (d, o) => d || o,
+  "B OSM 地址優先": (d, o) => o || d,
+  "C 資料集座標優先，但和 OSM 地址差超過 100 公尺時改用 OSM 地址": (d, o) => (d && o && meters(d, o) > 100 ? o : d || o),
+};
+const final = Object.fromEntries(Object.keys(ORDERS).map((k) => [k, []]));
 for (const r of read(chargeFile)) {
   const truth = post.get(norm(r["充電站名稱"]));
   if (!truth) continue;
@@ -37,6 +44,7 @@ for (const r of read(chargeFile)) {
     "OSM 同名稱": unique(lookup.byName.get(nameKey(r["充電站名稱"])), addr, false),
   };
   for (const [k, c] of Object.entries(m)) if (c) res[k].push(meters(c, truth.c));
+  for (const [k, f] of Object.entries(ORDERS)) { const c = f(m["資料集座標"], m["OSM 同地址"]); if (c) final[k].push(meters(c, truth.c)); }
   if (m["資料集座標"] && m["OSM 同地址"]) both.push([meters(m["資料集座標"], truth.c), meters(m["OSM 同地址"], truth.c)]);
 }
 
@@ -52,4 +60,6 @@ for (const [k, a] of Object.entries(res))
 const better = both.filter(([d, o]) => d < o).length;
 lines.push("", `兩種都有的 ${both.length} 筆：資料集座標比較近 ${better} 筆、OSM 地址比較近 ${both.length - better} 筆；` +
   `資料集座標中位數誤差 ${Math.round(q(both.map((x) => x[0]), 0.5))} m，OSM 地址 ${Math.round(q(both.map((x) => x[1]), 0.5))} m。`, "");
+lines.push("### 三種補齊順序：每筆最後採用的座標離正確位置多遠", "", "| 順序 | 中位數 | 90 百分位 | 50 公尺內 | 300 公尺外 |", "|---|---:|---:|---:|---:|");
+for (const [k, a] of Object.entries(final)) lines.push(`| ${k} | ${Math.round(q(a, 0.5))} m | ${Math.round(q(a, 0.9))} m | ${pct(a, 50)} | ${((a.filter((x) => x > 300).length / a.length) * 100).toFixed(1)}% |`);
 console.log(lines.join("\n"));
