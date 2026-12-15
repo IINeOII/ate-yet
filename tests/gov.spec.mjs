@@ -162,7 +162,7 @@ test.describe("政府開放資料：2026-11-26 新增的資料集（充電、待
     const r = await run2();
     expect(byName(r, "臺中市西屯區戶政事務所", "charge")).toMatchObject({ a: 24.165784, o: 120.633595, d: "臺中市西屯區市政北二路386號" });
     expect(all(r, "charge").filter((p) => p.d === "雲林縣斗六市民生路187號")).toHaveLength(1);
-    expect(all(r, "charge")).toHaveLength(3);
+    expect(all(r, "charge")).toHaveLength(4);
     for (const p of all(r, "charge")) expect(p.e).toContain("2017–2018");
   });
 
@@ -171,6 +171,7 @@ test.describe("政府開放資料：2026-11-26 新增的資料集（充電、待
     const names = all(r, "charge").map((p) => p.n);
     expect(names).toContain("士林天母郵局"); // 前提：還在營業據點裡的郵局有放上去
     expect(names).not.toContain("士林中正路郵局");
+    expect(names).toContain("台北縣政府郵局"); // 改名成新北市政府郵局，同地址（「一段」寫成「1段」）還在營業
     expect(r.excluded).toContainEqual({ source: "28592", name: "士林中正路郵局", why: "郵局已不在中華郵政現行營業據點" });
     expect(r.sources["5950"]).toMatchObject({ reference: true, places: 0 });
     // 核對資料下載失敗：不能因為拿不到就把郵局全部刪掉

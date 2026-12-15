@@ -1,5 +1,6 @@
 // 政府開放資料集清單：要匯入哪些、每一筆怎麼對應到地圖上的類別。
 import { loadBrowserScripts } from "./lib.mjs";
+import { cleanAddress } from "./gov-lib.mjs";
 const W = loadBrowserScripts("docs/js/categories.js");
 
 // 新增資料集前先用 scripts/probe-gov.mjs 看真實欄位（CLAUDE.md 規則 1、R7），授權見 CONSTRAINTS.md C14。
@@ -118,12 +119,14 @@ export const DATASETS = [
   },
   {
     // 2017–2018 年的清單，之後停止更新：明白寫出來，讓人知道可能已撤除（規則：寧可說清楚，不要讓人白跑）
-    // 抽核（audit/REPORT.md）：設在郵局的 1,256 個裡，有 42 個郵局已經不在中華郵政現行營業據點，場所都不在了，充電站不可能還在
+    // 抽核（audit/REPORT.md）：設在郵局的 1,265 個裡，有 57 個郵局的局名和地址都已經不在中華郵政現行營業據點，場所都不在了，充電站不可能還在
     id: "28592", city: "全國", short: "中央機關免費手機充電站（2017–2018）",
     check: (m, refs) => {
       if (!/郵局$/.test(m.name) || !refs["5950"]) return null; // 不是郵局，或核對資料拿不到：沒辦法判斷，保留
-      const open = (refs.open5950 ||= new Set(refs["5950"].map((r) => norm(r["局名"]))));
-      return open.has(norm(m.name)) ? null : "郵局已不在中華郵政現行營業據點";
+      // 局名常改（士林文化大學郵局→文化大學郵局、台北縣政府郵局→新北市政府郵局），同地址還有郵局就算還在
+      const seg = (a) => cleanAddress(a).replace(/[一二三四五六七八九]段/g, (c) => "一二三四五六七八九".indexOf(c[0]) + 1 + "段");
+      const open = (refs.open5950 ||= new Set(refs["5950"].flatMap((r) => [norm(r["局名"]), seg(r["縣市"] + r["鄉鎮市區"] + r["地址"])])));
+      return open.has(norm(m.name)) || open.has(seg(m.address)) ? null : "郵局已不在中華郵政現行營業據點";
     },
     map: (r) => ({
       category: "charge", name: pick(r, "充電站名稱"), address: pick(r, "地址"), lat: r["緯度"], lng: r["經度"],
