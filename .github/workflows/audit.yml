@@ -28,7 +28,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: echo "STEPS=$(grep '^steps:' audit/request.txt | cut -d: -f2-)" >> "$GITHUB_ENV"
+      - name: 讀取要跑的步驟
+        run: |
+          echo "STEPS=$(grep '^steps:' audit/request.txt | cut -d: -f2-)" >> "$GITHUB_ENV"
       - name: 準備查證材料
         run: |
           steps="$(grep '^steps:' audit/request.txt | cut -d: -f2-)"

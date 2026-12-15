@@ -136,17 +136,24 @@ export async function importGov({ offline, cache, lookupFile, manualFile = path.
     const m = res.place;
     if (m.website && !sources[id].url) sources[id].url = m.website;
     if (m.verified > sources[id].updated) sources[id].updated = m.verified;
-    raw.push({ ...m, source: id, row: n, given: null });
+    raw.push({ ...m, source: id, row: n, given: null, referral: m.referral });
   });
 
-  for (const ds of datasets) {
+  // 只用來核對的資料集（例如中華郵政營業據點）：先載入，給其他資料集的 check() 用，本身不上地圖
+  const refs = {};
+  for (const ds of datasets.filter((d) => d.reference)) {
+    const { meta, rows, status } = await loadDataset(ds, { offline, cache });
+    refs[ds.id] = status === "ok" || rows.length ? rows : null; // 拿不到就是 null：check() 要當作「無法核對」，不能全部刪掉
+    sources[ds.id] = { name: ds.short, city: ds.city, title: meta.title, updated: meta.updated || "", url: `https://data.gov.tw/dataset/${ds.id}`, status, rows: rows.length, places: 0, reference: true };
+  }
+  for (const ds of datasets.filter((d) => !d.reference)) {
     const { meta, rows, status } = await loadDataset(ds, { offline, cache });
     sources[ds.id] = { name: ds.short, city: ds.city, title: meta.title, updated: meta.updated || "", url: `https://data.gov.tw/dataset/${ds.id}`, status, rows: rows.length, places: 0 };
     rows.forEach((row, n) => {
       const mapped = ds.map(row);
       for (const m of [mapped].flat().filter(Boolean)) {
         if (!m.name || !m.address) continue;
-        const why = exclusionReason(m.name);
+        const why = exclusionReason(m.name) || (ds.check && ds.check(m, refs));
         if (why) { excluded.push({ source: ds.id, name: m.name, why }); continue; }
         raw.push({ ...m, source: ds.id, row: n, given: pickCoords({ 緯度: m.lat, 經度: m.lng }) });
       }
@@ -182,6 +189,7 @@ export async function importGov({ offline, cache, lookupFile, manualFile = path.
       if (!p.h && r.opening) p.h = r.opening;
       if (!p.p && r.phone) p.p = r.phone;
       if (!p.v && r.verified) p.v = r.verified;
+      if (r.referral) p.r = 1;
       continue;
     }
     const p = {
@@ -189,6 +197,7 @@ export async function importGov({ offline, cache, lookupFile, manualFile = path.
       a: +c[0].toFixed(6), o: +c[1].toFixed(6), c: r.category, n: r.name,
       d: cleanAddress(r.address), p: r.phone || undefined, h: r.opening || undefined, e: r.conditions || "", g: [r.source],
       v: r.verified || undefined, w: r.website || undefined, // 合作團體：確認日期、網站
+      r: r.referral ? 1 : undefined, // 要先經社工評估（ADR 0002）
     };
     for (const key of Object.keys(p)) if (p[key] === undefined || p[key] === "") delete p[key];
     if (!p.e) p.e = "";
@@ -206,7 +215,7 @@ export function report(result) {
   const lines = ["## 政府開放資料與合作團體匯入", "", "| 來源 | 狀態 | 原始筆數 | 放上地圖 |", "|---|---|---:|---:|"];
   for (const [id, s] of Object.entries(result.sources)) {
     if (s.kind === "partner") continue;
-    lines.push(`| [${s.name}](${s.url}) | ${s.status} | ${s.rows} | ${s.places} |`);
+    lines.push(`| [${s.name}](${s.url}) | ${s.status} | ${s.rows} | ${s.reference ? "（只用來核對）" : s.places} |`);
   }
   const partners = Object.values(result.sources).filter((s) => s.kind === "partner");
   if (partners.length) {

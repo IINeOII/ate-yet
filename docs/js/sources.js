@@ -66,6 +66,7 @@
         id: `gov:${r.i.slice(1)}`, source: partner ? "partner" : "gov", sources: srcs, partner: partner ? partner.name : "",
         layer: layerId, category: r.c, name: r.n || "", lat: r.a, lng: r.o, lastVerified: r.v || "",
         address: r.d || "", opening: r.h || "", phone: r.p || "", conditions: r.e || "", website: r.w || "", fee: "", description: "",
+        referral: r.r === 1, // 機關公告寫明要先經社工評估（docs/adr/0002）
       };
     }
     const type = { n: "node", w: "way", r: "relation" }[r.i[0]];

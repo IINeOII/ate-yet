@@ -20,6 +20,21 @@
   const sensitive = (t) => SENSITIVE_NAME.test([t.name, t["name:zh"], t.operator, t.description].filter(Boolean).join(" ")) || SENSITIVE_FOR.test(t["social_facility:for"] || "");
   window.SENSITIVE_NAME = SENSITIVE_NAME;
 
+  // ── 2026-12-15 抽核後收緊（audit/REPORT.md、docs/adr/0004）：OSM 的這三類，抽核發現大多不是「一般人走進去能求助」的地方 ──
+  // 安全住所：OSM 的 social_facility=shelter 幾乎都是防災避難所（公園、活動中心、學校），15 筆只有 2 筆是街友服務
+  const homeless = (t) => /homeless/.test(t["social_facility:for"] || "");
+  const disasterOnly = (t) => t.emergency === "assembly_point" || /^(school|community_centre|place_of_worship|townhall)$/.test(t.amenity || "") || t.leisure === "park";
+  // 社福服務：190 筆裡多數是長照、教養院、護理之家、殯儀館、職訓協會（規則 9：只服務特定對象的不放）；只收名稱看得出是一般求助窗口的
+  const GENERAL_HELP = /社會福利服務中心|社福中心|家庭服務中心|家庭福利服務中心|社福館|社會福利(綜合)?館|街友|遊民|外展|食物銀行|實物銀行|物資銀行/;
+  const RESTRICTED_FOR = /senior|elderly|older|disabled|child|juvenile|youngsters|orphan|mental_health|diseased|learning_disabled/;
+  const RESTRICTED_NAME = /親子|兒童|托育|少年|長照|老人|身心障礙|啟智|教養|護理之家/;
+  const generalHelp = (t) => GENERAL_HELP.test(t["name:zh"] || t.name || "") || homeless(t) ||
+    (t.social_facility === "outreach" && !RESTRICTED_FOR.test(t["social_facility:for"] || "") && !RESTRICTED_NAME.test(t.name || ""));
+  // 就業：OSM 的 employment_agency 也包括私人人力仲介、外勞仲介；只收公立就業服務
+  const PUBLIC_JOBS = /就業(服務)?(中心|站|臺|台|處)|職業訓練|職訓/;
+  const PUBLIC_OPERATOR = /政府|勞工局|勞動部|勞動力發展署|就業服務處|市政府|縣政府/;
+  const publicJobs = (t) => PUBLIC_JOBS.test(t["name:zh"] || t.name || "") || PUBLIC_OPERATOR.test(t.operator || "");
+
   window.LAYERS = {
     free: {
       id: "free",
@@ -42,7 +57,7 @@
         },
         {
           id: "shelter", label: "安全住所", icon: "house", color: "#C2255C",
-          match: (t) => t.social_facility === "shelter" || (t.amenity === "social_facility" && has(t, "social_facility:for", /homeless/)),
+          match: (t) => homeless(t) || (t.social_facility === "shelter" && t.amenity === "social_facility" && !disasterOnly(t)),
         },
         {
           id: "hygiene", label: "盥洗廁所", icon: "shower-head", color: "#0C8599",
@@ -50,11 +65,11 @@
         },
         {
           id: "jobs", label: "就業培訓", icon: "briefcase-business", color: "#495A6E",
-          match: (t) => t.office === "employment_agency" || (t.amenity === "social_facility" && has(t, "social_facility:for", /unemployed/)),
+          match: (t) => (t.office === "employment_agency" && publicJobs(t)) || (t.amenity === "social_facility" && has(t, "social_facility:for", /unemployed/)),
         },
         {
           id: "social", label: "社福服務", icon: "hand-heart", color: "#9C36B5",
-          match: (t) => t.amenity === "social_facility" && !CARE_HOME.test(t.social_facility || ""),
+          match: (t) => t.amenity === "social_facility" && !CARE_HOME.test(t.social_facility || "") && generalHelp(t),
         },
       ],
     },

@@ -69,7 +69,7 @@ export function mapPartnerRow(r) {
       category, name: r["地點名稱"], address: cleanAddress(r["地址"]), opening: r["開放時間"] || "",
       conditions: `${contact}。${r["領取方式與條件"].replace(/[。.]$/, "")}。`,
       phone: r["聯絡電話"] || "", website: /^https?:\/\//.test(r["網站或粉專"]) ? r["網站或粉專"] : "",
-      verified, org: r["提供團體"],
+      verified, org: r["提供團體"], referral: r["需要先聯絡"] === "要社工轉介",
     },
   };
 }

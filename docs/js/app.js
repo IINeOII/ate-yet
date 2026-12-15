@@ -267,13 +267,16 @@
       const li = document.createElement("li");
       li.innerHTML = `<button class="row" style="--c:${c.color}">
         <span class="ic${p.sponsored ? " sp" : ""}">${ic(c.icon, 20)}</span>
-        <span style="min-width:0"><div class="nm">${esc(p.name || c.label)}${p.sponsored ? '<span class="tag-sp">贊助</span>' : ""}</div><div class="sub">${sub}</div></span>
+        <span style="min-width:0"><div class="nm">${esc(p.name || c.label)}${p.sponsored ? '<span class="tag-sp">贊助</span>' : ""}${REFERRAL_TAG(p)}</div><div class="sub">${sub}</div></span>
         <span class="d">${distHtml(d)}</span></button>`;
       li.firstElementChild.onclick = () => showDetail(p);
       ol.appendChild(li);
       if (i === 4 && LAYERS[state.layer].ads) insertAd(ol); // 廣告只會插在平價圖層清單
     });
   }
+
+  // 「要先評估」：只在機關公告寫明時標（sources.js 的 referral），在清單上就看得到，不用點進去才發現白跑（docs/adr/0002）
+  function REFERRAL_TAG(p) { return p.referral ? '<span class="tag-ref" data-referral>要先評估</span>' : ""; }
 
   // ── 詳細資料 ──
   function distBlock(p) {
@@ -327,7 +330,7 @@
     el.innerHTML = `
       <div class="d-top" style="--c:${c.color}">
         <span class="ic${p.sponsored ? " sp" : ""}">${ic(c.icon, 26)}</span>
-        <div><div class="kind">${p.name ? esc(c.label) : "沒有標示名稱"}${p.sponsored ? '<span class="tag-sp">贊助</span>' : ""}</div>
+        <div><div class="kind">${p.name ? esc(c.label) : "沒有標示名稱"}${p.sponsored ? '<span class="tag-sp">贊助</span>' : ""}${REFERRAL_TAG(p)}</div>
         <h2>${esc(p.name || c.label)}</h2></div>
       </div>
       <div class="d-dist"></div>

@@ -236,6 +236,7 @@ body[data-sheet="list"] .fabs, body[data-sheet="detail"] .fabs, body[data-sheet=
 .row .d { font-family: var(--num); font-weight: 600; font-size: var(--t-lg); text-align: right; }
 .row .d small { font-size: .65em; }
 .plist .empty { padding: 20px 12px; color: var(--muted); }
+.tag-ref { display: inline-block; vertical-align: 2px; margin-left: 6px; font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 4px; border: 1px solid currentColor; color: var(--muted); }
 .tag-sp { display: inline-block; vertical-align: 2px; margin-left: 6px; font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 4px; background: var(--amber); color: var(--navy); }
 .ad { margin: 8px 10px; }
 .ad .lbl { font-size: 11px; color: var(--muted); margin-bottom: 2px; }

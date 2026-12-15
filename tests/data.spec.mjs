@@ -46,6 +46,28 @@ test.describe("資料管線", () => {
     });
   });
 
+  test("[B13] OSM 的安全住所、社福、就業只收一般人能直接求助的（抽核：防災避難所、長照、殯儀館、私人仲介都被標成免費資源）", async () => {
+    const got = await classify([
+      // 安全住所：街友服務收；公園、學校、活動中心的防災避難所不收
+      el(101, { amenity: "social_facility", social_facility: "shelter", "social_facility:for": "homeless", name: "高雄市街友服務中心" }),
+      el(102, { social_facility: "shelter", emergency: "assembly_point", name: "千禧公園" }),
+      el(103, { amenity: "school", social_facility: "shelter", emergency: "assembly_point", name: "介達國小" }),
+      el(104, { amenity: "social_facility", social_facility: "shelter", emergency: "assembly_point", name: "黃埔村辦公處" }),
+      // 社福：一般求助窗口收；長照、身障教養、殯儀館、兒童館不收（規則 9）
+      el(111, { amenity: "social_facility", name: "七堵家庭服務中心" }),
+      el(112, { amenity: "social_facility", social_facility: "day_care", "social_facility:for": "senior", name: "佳里長照機構" }),
+      el(113, { amenity: "social_facility", name: "家屬休息室" }),
+      el(114, { amenity: "social_facility", social_facility: "outreach", name: "南瀛親子館" }),
+      el(115, { amenity: "social_facility", name: "財團法人臺中市私立信望愛智能發展中心" }),
+      // 就業：公立就業服務收；私人仲介不收
+      el(121, { office: "employment_agency", name: "基隆就業中心" }),
+      el(122, { office: "employment_agency", name: "東南亞集團 專辦外勞 台南分公司" }),
+      el(123, { office: "employment_agency", name: "博愛職業技術訓練中心", operator: "高雄市勞工局" }),
+      el(124, { office: "employment_agency" }),
+    ]);
+    expect(got).toEqual({ n101: "free:shelter", n111: "free:social", n121: "free:jobs", n123: "free:jobs" });
+  });
+
   test("地點依座標放進正確的格子，索引記錄數量", async () => {
     const files = await buildTiles([el(1, { amenity: "drinking_water" }, 25.05, 121.51), el(2, { amenity: "drinking_water" }, 22.6, 120.3)]);
     const index = files.get("index.json");
