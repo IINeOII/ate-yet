@@ -155,6 +155,25 @@ async function osmNow() {
   console.log(`查了 ${rows.length} 筆 OSM 地點 → audit/osm-now.json`);
 }
 
+// ── osm-meta：全部 OSM 免費資源的最後編輯時間、版本、完整標籤（批次查詢，約 20 個請求） ──
+async function osmMeta() {
+  const ids = { node: [], way: [], relation: [] };
+  for (const p of readFrame()) if (p.i[0] !== "g") ids[{ n: "node", w: "way", r: "relation" }[p.i[0]]].push(p.i.slice(1));
+  const out = {};
+  for (const [type, list] of Object.entries(ids)) {
+    const uniq = [...new Set(list)];
+    for (let k = 0; k < uniq.length; k += 400) {
+      const url = `https://api.openstreetmap.org/api/0.6/${type}s.json?${type}s=${uniq.slice(k, k + 400).join(",")}`;
+      const res = await fetch(url, { headers: { "User-Agent": "AteYet-audit/1.0 (+https://github.com/IINeOII/ate-yet)" }, signal: AbortSignal.timeout(120_000) });
+      if (!res.ok) { console.error(`${type} ${k}：HTTP ${res.status}`); continue; }
+      for (const e of (await res.json()).elements) out[type[0] + e.id] = { v: e.version, t: e.timestamp, visible: e.visible !== false, tags: e.tags };
+      await new Promise((ok) => setTimeout(ok, 2000));
+    }
+  }
+  fs.writeFileSync(path.join(OUT, "osm-meta.json"), JSON.stringify(out));
+  console.log(`OSM 現況 ${Object.keys(out).length} 筆 → audit/osm-meta.json`);
+}
+
 // ── score：彙整查證結果 ──
 // verify.csv 的 status：可用｜已變動｜已消失｜須先評估｜無法查證
 export const OK = new Set(["可用"]);
@@ -205,6 +224,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   if (cmd === "frame") await frame(d >= 0 ? rest[d + 1] : null);
   else if (cmd === "sample") sample();
   else if (cmd === "osm-now") await osmNow();
+  else if (cmd === "osm-meta") await osmMeta();
   else if (cmd === "score") scoreCmd();
   else { console.error("用法：node scripts/audit.mjs frame|sample|score"); process.exit(1); }
 }

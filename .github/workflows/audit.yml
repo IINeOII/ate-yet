@@ -32,7 +32,7 @@ jobs:
           ids="$(grep '^datasets:' audit/request.txt | cut -d: -f2-)"
           mkdir -p audit/raw; for s in $steps; do
             case "$s" in
-              frame|sample|osm-now) node scripts/audit.mjs "$s" ;;
+              frame|sample|osm-now|osm-meta) node scripts/audit.mjs "$s" ;;
               datasets) PROBE_ALL=1 node scripts/probe-gov.mjs --save audit/raw $ids > /tmp/raw.log 2>&1 || true; tail -5 /tmp/raw.log ;;
             esac
           done
