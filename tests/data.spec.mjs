@@ -91,6 +91,8 @@ test.describe("資料管線", () => {
     expect(free.map((r) => r.i).sort()).toEqual(["n1", "n2", "n3", "n5", "w4"]);
     const shelter = free.find((r) => r.i === "w4");
     expect(shelter.a).toBeCloseTo(25.049, 3); // 面取中心點
+    expect(free.find((r) => r.i === "n1").y).toBe(2016); // 飲水點帶最後編輯年份（ADR 0001）
+    expect(shelter.y).toBeUndefined(); // 其他類別不帶，省流量
     expect(fs.readFileSync(path.join(dir, "out/LICENSE.txt"), "utf8")).toContain("ODbL");
   });
 });

@@ -36,6 +36,7 @@ export function toPlace(layerId, el) {
     h: t.opening_hours, d: addr || undefined,
     p: t.phone || t["contact:phone"], w: t.website || t["contact:website"],
     f: t.fee, s: t.description,
+    y: cat === "water" ? el.year : undefined, // 只有飲水點用得到（ADR 0001），其他類別不多佔流量
   };
   for (const k of Object.keys(p)) if (p[k] === undefined || p[k] === "") delete p[k];
   return p;

@@ -75,7 +75,7 @@
       id: `osm:${type}/${id}`, source: "osm", osmUrl: `https://www.openstreetmap.org/${type}/${id}`,
       layer: layerId, category: r.c, name: r.n || "", lat: r.a, lng: r.o,
       address: r.d || "", opening: r.h || "", phone: r.p || "", website: r.w || "",
-      fee: r.f || "", description: r.s || "",
+      fee: r.f || "", description: r.s || "", editedYear: r.y || 0,
     };
   }
 

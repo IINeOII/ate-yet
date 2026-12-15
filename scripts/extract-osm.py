@@ -66,8 +66,12 @@ class Extractor(osmium.SimpleHandler):
         self.count = 0
         self.lookup_count = 0
 
-    def emit(self, kind, oid, lat, lon, tags):
-        self.out.write(json.dumps({"type": kind, "id": oid, "lat": round(lat, 6), "lon": round(lon, 6), "tags": tags}, ensure_ascii=False) + "\n")
+    def emit(self, kind, oid, lat, lon, tags, ts=None):
+        row = {"type": kind, "id": oid, "lat": round(lat, 6), "lon": round(lon, 6), "tags": tags}
+        # 最後編輯的年份：飲水點超過 5 年沒人更新，抽核發現多半已不在官方名冊（docs/adr/0001）
+        if ts is not None and ts.year > 1970:
+            row["year"] = ts.year
+        self.out.write(json.dumps(row, ensure_ascii=False) + "\n")
         self.count += 1
 
     def emit_lookup(self, kind, oid, lat, lon, tags):
@@ -81,7 +85,7 @@ class Extractor(osmium.SimpleHandler):
 
     def node(self, n):
         if relevant(n.tags):
-            self.emit("node", n.id, n.location.lat, n.location.lon, slim(n.tags))
+            self.emit("node", n.id, n.location.lat, n.location.lon, slim(n.tags), n.timestamp)
         if self.lookup is not None and n.location.valid():
             self.emit_lookup("node", n.id, n.location.lat, n.location.lon, n.tags)
 
@@ -100,7 +104,7 @@ class Extractor(osmium.SimpleHandler):
         else:
             lat, lon = pts[len(pts) // 2]
         if want:
-            self.emit("way", w.id, lat, lon, slim(w.tags))
+            self.emit("way", w.id, lat, lon, slim(w.tags), w.timestamp)
         self.emit_lookup("way", w.id, lat, lon, w.tags)
 
 

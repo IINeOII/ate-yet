@@ -179,6 +179,19 @@ test("政府開放資料的地點：顯示取用條件、時間和出處；關�
   await expect(about.getByRole("link", { name: "臺北市街友中途之家暨盥洗服務據點" })).toBeVisible();
 });
 
+test("飲水點超過 5 年沒人更新：提醒可能已撤除；其他 OSM 地點照常顯示來源（ADR 0001）", async ({ page }) => {
+  await mockNetwork(page);
+  await openApp(page);
+  await expect.poll(() => app(page, `window.__app.state.places.free.has("osm:node/1")`)).toBe(true);
+  const d = page.locator("#detail");
+  await page.evaluate(() => window.__app.showDetail(window.__app.state.places.free.get("osm:node/1")));
+  await expect(d.locator('[data-stale="water"]')).toBeVisible();
+  await expect(d.locator('[data-stale="water"]')).toContainText("2015 年之後沒有人更新過");
+  await page.evaluate(() => window.__app.showDetail(window.__app.state.places.free.get("osm:node/5"))); // 廁所：沒有年份規則
+  await expect(d).toContainText("資料來自 OpenStreetMap 社群");
+  await expect(d.locator("[data-stale]")).toHaveCount(0);
+});
+
 test("沒有政府資料時，關於頁不顯示空的政府資料來源", async ({ page }) => {
   await mockNetwork(page);
   await openApp(page);

@@ -10,7 +10,7 @@ import { importGov } from "../../scripts/import-gov.mjs";
 export const CENTER = { latitude: 25.047, longitude: 121.517 };
 
 const FREE = [
-  { type: "node", id: 1, lat: 25.0482, lon: 121.516, tags: { amenity: "drinking_water", name: "台北車站飲水機", opening_hours: "24/7" } },
+  { type: "node", id: 1, lat: 25.0482, lon: 121.516, year: 2015, tags: { amenity: "drinking_water", name: "台北車站飲水機", opening_hours: "24/7" } }, // 很久沒人更新（ADR 0001）
   { type: "node", id: 2, lat: 25.046, lon: 121.519, tags: { amenity: "social_facility", social_facility: "soup_kitchen", name: "測試供餐點", fee: "no" } },
   { type: "node", id: 3, lat: 25.0471, lon: 121.5141, tags: { amenity: "device_charging_station" } }, // 沒有名稱
   { type: "way", id: 4, center: { lat: 25.049, lon: 121.52 }, tags: { amenity: "social_facility", social_facility: "shelter", "social_facility:for": "homeless", name: "測試庇護中心" } },
@@ -85,7 +85,7 @@ export async function mockNetwork(page, options = {}) {
 const tilesCache = new Map();
 export async function tiles(withGov = false) {
   if (!tilesCache.has(withGov)) {
-    const els = [...FREE, ...CHEAP].map((e) => ({ type: e.type, id: e.id, lat: e.lat ?? e.center.lat, lon: e.lon ?? e.center.lon, tags: e.tags }));
+    const els = [...FREE, ...CHEAP].map((e) => ({ type: e.type, id: e.id, lat: e.lat ?? e.center.lat, lon: e.lon ?? e.center.lon, year: e.year, tags: e.tags }));
     const dir = new URL("./gov/", import.meta.url);
     const gov = withGov ? await importGov({ offline: fileURLToPath(dir), lookupFile: fileURLToPath(new URL("osm-lookup.ndjson", dir)), manualFile: fileURLToPath(new URL("coords.csv", dir)), partnersFile: fileURLToPath(new URL("./partners/sheet-download.csv", import.meta.url)) }) : null;
     tilesCache.set(withGov, await buildTiles(els, "2026-11-20T00:00:00Z", gov));

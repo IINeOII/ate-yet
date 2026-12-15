@@ -2,7 +2,7 @@
 <!-- 測試資料管線用的迷你 OSM 檔：包含應該收錄與應該排除的邊界情況 -->
 <osm version="0.6" generator="ate-yet-tests">
   <!-- 應收錄 -->
-  <node id="1" version="1" lat="25.0482" lon="121.5160"><tag k="amenity" v="drinking_water"/><tag k="name" v="台北車站飲水機"/><tag k="opening_hours" v="24/7"/></node>
+  <node id="1" version="1" timestamp="2016-06-06T00:00:00Z" lat="25.0482" lon="121.5160"><tag k="amenity" v="drinking_water"/><tag k="name" v="台北車站飲水機"/><tag k="opening_hours" v="24/7"/></node>
   <node id="2" version="1" lat="25.0460" lon="121.5190"><tag k="amenity" v="social_facility"/><tag k="social_facility" v="soup_kitchen"/><tag k="name" v="測試供餐點"/><tag k="fee" v="no"/></node>
   <node id="3" version="1" lat="25.0471" lon="121.5141"><tag k="amenity" v="device_charging_station"/></node>
   <node id="5" version="1" lat="25.0450" lon="121.5150"><tag k="amenity" v="toilets"/><tag k="access" v="yes"/></node>

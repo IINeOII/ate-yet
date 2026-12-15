@@ -276,6 +276,7 @@
   }
 
   // 「要先評估」：只在機關公告寫明時標（sources.js 的 referral），在清單上就看得到，不用點進去才發現白跑（docs/adr/0002）
+  const STALE_WATER_YEARS = 5;
   function REFERRAL_TAG(p) { return p.referral ? '<span class="tag-ref" data-referral>要先評估</span>' : ""; }
 
   // ── 詳細資料 ──
@@ -306,7 +307,10 @@
     if (p.source === "own" && age != null) {
       fresh = age > 60 ? `<p class="note stale">${age} 天前確認過，可能已經變動，出發前最好先問一下</p>` : `<p class="note">${age === 0 ? "今天" : age + " 天前"}確認過</p>`;
     } else if (p.source === "osm") {
-      fresh = `<p class="note">資料來自 OpenStreetMap 社群</p>`;
+      // 飲水點超過 5 年沒人更新：臺北市的抽核裡，這些只有 28% 對得上官方飲水機名冊（5 年內的是 77%），docs/adr/0001
+      const old = p.category === "water" && p.editedYear && new Date().getFullYear() - p.editedYear >= STALE_WATER_YEARS;
+      fresh = old ? `<p class="note stale" data-stale="water">${p.editedYear} 年之後沒有人更新過這個飲水點，可能已經撤除，最好準備備案</p>`
+        : `<p class="note">資料來自 OpenStreetMap 社群</p>`;
     } else if (p.source === "partner") {
       // 合作團體提供：寫出團體名稱和確認日期；超過 60 天就提醒可能已變動（和自有資料同一個標準）
       const when = age == null ? "" : age > 60 ? `，${age} 天前確認過，可能已經變動，出發前最好先問一下` : `，${age === 0 ? "今天" : age + " 天前"}確認過`;
