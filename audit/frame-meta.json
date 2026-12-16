@@ -1,0 +1,97 @@
+{
+  "from": "https://iineoii.github.io/ate-yet/data/osm",
+  "generatedAt": "2026-12-07T09:56:46.509Z",
+  "osmTimestamp": "2026-12-06T21:21:20Z",
+  "gov": {
+    "generatedAt": "2026-12-07T09:56:44.824Z",
+    "sources": {
+      "28592": {
+        "name": "中央機關免費手機充電站（2017–2018）",
+        "url": "https://data.gov.tw/dataset/28592",
+        "updated": "2025-12-23 09:20:19"
+      },
+      "53473": {
+        "name": "臺南市就業服務據點",
+        "url": "https://data.gov.tw/dataset/53473",
+        "updated": "2025-09-30 21:53:27"
+      },
+      "63250": {
+        "name": "嘉義市就業服務據點",
+        "url": "https://data.gov.tw/dataset/63250",
+        "updated": "2026-05-08 11:07:46"
+      },
+      "83682": {
+        "name": "臺中市政府就業服務據點",
+        "url": "https://data.gov.tw/dataset/83682",
+        "updated": "2026-03-18 17:03:12"
+      },
+      "83868": {
+        "name": "臺中市實(食)物銀行",
+        "url": "https://data.gov.tw/dataset/83868",
+        "updated": "2026-07-20 14:10:31"
+      },
+      "91950": {
+        "name": "臺中市食物銀行聯盟店",
+        "url": "https://data.gov.tw/dataset/91950",
+        "updated": "2026-07-20 12:06:38"
+      },
+      "95723": {
+        "name": "嘉義市愛心待用店家",
+        "url": "https://data.gov.tw/dataset/95723",
+        "updated": "2026-05-22 10:29:40"
+      },
+      "121330": {
+        "name": "臺北市街友中途之家暨盥洗服務據點",
+        "url": "https://data.gov.tw/dataset/121330",
+        "updated": "2026-10-13 20:02:53"
+      },
+      "121331": {
+        "name": "臺北市社會福利服務中心",
+        "url": "https://data.gov.tw/dataset/121331",
+        "updated": "2026-10-13 20:02:55"
+      },
+      "121332": {
+        "name": "臺北市愛心餐食補給站",
+        "url": "https://data.gov.tw/dataset/121332",
+        "updated": "2026-10-13 20:02:56"
+      },
+      "125392": {
+        "name": "新北市政府實物銀行社福中心分行及領用站",
+        "url": "https://data.gov.tw/dataset/125392",
+        "updated": "2026-09-10 09:44:03"
+      },
+      "133048": {
+        "name": "臺北市就業服務處",
+        "url": "https://data.gov.tw/dataset/133048",
+        "updated": "2026-09-30 10:23:30"
+      },
+      "135279": {
+        "name": "臺北市政府實物銀行",
+        "url": "https://data.gov.tw/dataset/135279",
+        "updated": "2026-10-13 20:45:22"
+      },
+      "147413": {
+        "name": "桃園市安家實物銀行服務據點",
+        "url": "https://data.gov.tw/dataset/147413",
+        "updated": "2026-11-28 10:11:42"
+      },
+      "147521": {
+        "name": "桃園市安心點愛心餐食合作店家",
+        "url": "https://data.gov.tw/dataset/147521",
+        "updated": "2026-11-25 10:04:07"
+      },
+      "159504": {
+        "name": "花蓮縣就業服務據點",
+        "url": "https://data.gov.tw/dataset/159504",
+        "updated": "2022-11-08 22:36:11"
+      },
+      "171101": {
+        "name": "嘉義市實(食)物銀行服務據點",
+        "url": "https://data.gov.tw/dataset/171101",
+        "updated": "2025-10-09 16:10:10"
+      }
+    }
+  },
+  "fetchedAt": "2026-12-15T00:13:32.263Z",
+  "points": 11816
+}

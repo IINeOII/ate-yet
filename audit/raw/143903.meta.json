@@ -1,0 +1,18 @@
+{
+  "id": "143903",
+  "title": "臺北市河濱廁所",
+  "publisher": "",
+  "license": "1",
+  "updated": "2026-10-13 20:55:59",
+  "resources": [
+    {
+      "url": "https://data.taipei/api/dataset/cc818250-009c-4271-982f-7e51f73ffe0e/resource/4b33aa03-cf03-459d-888b-865ee7ea16db/download",
+      "format": "CSV",
+      "description": "河濱廁所位置",
+      "encoding": "BIG5"
+    }
+  ],
+  "picked": "https://data.taipei/api/dataset/cc818250-009c-4271-982f-7e51f73ffe0e/resource/4b33aa03-cf03-459d-888b-865ee7ea16db/download",
+  "encoding": "big5",
+  "rows": 334
+}

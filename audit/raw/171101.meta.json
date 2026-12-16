@@ -1,0 +1,18 @@
+{
+  "id": "171101",
+  "title": "嘉義市實(食)物銀行服務據點",
+  "publisher": "",
+  "license": "1",
+  "updated": "2025-10-09 16:10:10",
+  "resources": [
+    {
+      "url": "https://data.chiayi.gov.tw/opendata/api/getResource?oid=57866f11-a734-43e9-8fe2-ae69371d2c67&rid=6e18889a-f3f1-43b2-ab07-deb41580dd06",
+      "format": "CSV",
+      "description": "嘉義市實(食)物銀行服務據點",
+      "encoding": "UTF-8"
+    }
+  ],
+  "picked": "https://data.chiayi.gov.tw/opendata/api/getResource?oid=57866f11-a734-43e9-8fe2-ae69371d2c67&rid=6e18889a-f3f1-43b2-ab07-deb41580dd06",
+  "encoding": "utf-8",
+  "rows": 2
+}

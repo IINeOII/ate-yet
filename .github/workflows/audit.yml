@@ -1,0 +1,71 @@
+# 抽核「免費資源此刻能不能用」：在 GitHub 的機器上（連得到已發佈網站、data.gov.tw、OSM API）準備查證材料，
+# 把結果提交回同一個分支的 audit/ 資料夾。方法見 audit/README.md。
+# 開發環境連不到這些網站（CONSTRAINTS.md C10），所以和「查看政府資料集」一樣讓 GitHub 跑。
+#
+# 用法：改 audit/request.txt（要跑哪些步驟、要另外下載哪些資料集），推到 claude/ 或 audit/ 開頭的分支。
+name: 抽核免費資源
+on:
+  push:
+    branches: ["claude/**", "audit/**"]
+    paths: ["audit/request.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      STEPS: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 讀取要跑的步驟
+        run: |
+          echo "STEPS=$(grep '^steps:' audit/request.txt | cut -d: -f2-)" >> "$GITHUB_ENV"
+      - name: 準備查證材料
+        run: |
+          steps="$(grep '^steps:' audit/request.txt | cut -d: -f2-)"
+          ids="$(grep '^datasets:' audit/request.txt | cut -d: -f2-)"
+          mkdir -p audit/raw; for s in $steps; do
+            case "$s" in
+              frame|sample|osm-now|osm-meta) node scripts/audit.mjs "$s" ;;
+              datasets) PROBE_ALL=1 node scripts/probe-gov.mjs --save audit/raw $ids > /tmp/raw.log 2>&1 || true; tail -5 /tmp/raw.log ;;
+            esac
+          done
+      # 座標補齊順序實驗（ADR 0003）：需要 OSM 對照表，和建置用同一份資料檔（同一週只下載一次）
+      - id: week
+        if: contains(env.STEPS, 'coords')
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        if: contains(env.STEPS, 'coords')
+        with:
+          path: build/taiwan.osm.pbf
+          key: osm-taiwan-${{ steps.week.outputs.week }}
+          restore-keys: osm-taiwan-
+      - name: 座標補齊順序實驗
+        if: contains(env.STEPS, 'coords')
+        run: |
+          mkdir -p build
+          [ -f build/taiwan.osm.pbf ] || curl -fL --retry 3 --retry-delay 20 -A "AteYet/1.0 (+https://github.com/IINeOII/ate-yet)" -o build/taiwan.osm.pbf https://download.geofabrik.de/asia/taiwan-latest.osm.pbf
+          pip install osmium
+          python scripts/extract-osm.py build/taiwan.osm.pbf build/candidates.ndjson build/osm-lookup.ndjson
+          node scripts/audit-coords.mjs audit/raw/28592.csv audit/raw/5950.csv build/osm-lookup.ndjson > audit/coords.md
+          cat audit/coords.md
+      - name: 把結果提交回分支
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add audit
+          git diff --cached --quiet && exit 0
+          git commit -m "抽核材料（自動產生）"
+          git pull --rebase && git push

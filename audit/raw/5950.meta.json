@@ -1,0 +1,18 @@
+{
+  "id": "5950",
+  "title": "中華郵政全國營業據點",
+  "publisher": "",
+  "license": "1",
+  "updated": "2026-04-10 16:54:00",
+  "resources": [
+    {
+      "url": "https://www.post.gov.tw/post/internet/Templates/getOpenDataFile.jsp?vkey=B484EB27-B3F0-4D02-8F62-047D20C64078",
+      "format": "CSV",
+      "description": "六碼郵遞區號、電腦局號、郵務局號、局名、電腦局名、郵務電話、儲匯電話、郵務傳真、縣市、鄉鎮市區、地址、經度、緯度、平常日提供服務、平常日延時提供服務、週六提供服務、週日提供服務、週一 郵務、週二 郵務、週三 郵務、週四 郵務、週五 郵務、週一 儲匯、週二 儲匯、週三 儲匯、週四 儲匯、週五 儲匯、週六、週日、提供郵務業務延時服務郵局 週一至週五、提供郵務及儲匯業務延時服務郵局 週一至週五、營業時間備註、郵遞區號、數存局號",
+      "encoding": "UTF-8"
+    }
+  ],
+  "picked": "https://www.post.gov.tw/post/internet/Templates/getOpenDataFile.jsp?vkey=B484EB27-B3F0-4D02-8F62-047D20C64078",
+  "encoding": "utf-8-bom",
+  "rows": 1277
+}

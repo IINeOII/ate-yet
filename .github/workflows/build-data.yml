@@ -25,11 +25,19 @@ jobs:
         with:
           path: build/taiwan.osm.pbf
           key: osm-taiwan-${{ steps.week.outputs.week }}
+          # Geofabrik 連不上時（2026-12-14 發生過），用上週的檔案照樣發佈，政府資料還是會更新
+          restore-keys: osm-taiwan-
       - if: steps.pbf.outputs.cache-hit != 'true'
         run: |
           mkdir -p build
-          curl -fL --retry 3 --retry-delay 20 -A "AteYet/1.0 (+https://github.com/IINeOII/ate-yet)" \
-            -o build/taiwan.osm.pbf https://download.geofabrik.de/asia/taiwan-latest.osm.pbf
+          if curl -fL --retry 3 --retry-delay 20 -A "AteYet/1.0 (+https://github.com/IINeOII/ate-yet)" \
+            -o build/new.osm.pbf https://download.geofabrik.de/asia/taiwan-latest.osm.pbf; then
+            mv build/new.osm.pbf build/taiwan.osm.pbf
+          elif [ -s build/taiwan.osm.pbf ]; then
+            echo "::warning::Geofabrik 下載失敗，改用快取裡上一週的 OSM 資料"
+          else
+            exit 1
+          fi
           ls -lh build/taiwan.osm.pbf
       - run: pip install osmium
       - name: 抽取 OSM 地點

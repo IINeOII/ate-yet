@@ -1,0 +1,943 @@
+{
+ "n14039080113": {
+  "version": 1,
+  "timestamp": "2026-07-22T11:45:01Z",
+  "tags": {
+   "amenity": "device_charging_station"
+  }
+ },
+ "n14048269701": {
+  "version": 4,
+  "timestamp": "2026-12-13T23:48:19Z",
+  "tags": {
+   "amenity": "device_charging_station",
+   "fee": "no",
+   "lockable": "no"
+  }
+ },
+ "n6178172885": {
+  "version": 1,
+  "timestamp": "2019-01-02T10:25:21Z",
+  "tags": {
+   "amenity": "social_facility",
+   "name": "佛教正德醫院愛心廚房(三民)",
+   "operator": "正德慈善基金會",
+   "social_facility": "soup_kitchen"
+  }
+ },
+ "n8331301326": {
+  "version": 1,
+  "timestamp": "2021-01-17T17:39:58Z",
+  "tags": {
+   "amenity": "social_facility",
+   "social_facility": "food_bank"
+  }
+ },
+ "n10770792238": {
+  "version": 1,
+  "timestamp": "2023-03-29T12:03:34Z",
+  "tags": {
+   "amenity": "toilets"
+  }
+ },
+ "n2376929953": {
+  "version": 1,
+  "timestamp": "2013-07-07T12:16:15Z",
+  "tags": {
+   "amenity": "toilets"
+  }
+ },
+ "n3307115167": {
+  "version": 6,
+  "timestamp": "2025-07-17T04:58:39Z",
+  "tags": {
+   "access": "yes",
+   "amenity": "toilets",
+   "unisex": "yes",
+   "wheelchair": "limited"
+  }
+ },
+ "n12635186118": {
+  "version": 1,
+  "timestamp": "2025-03-04T06:30:13Z",
+  "tags": {
+   "amenity": "toilets"
+  }
+ },
+ "n3885280935": {
+  "version": 1,
+  "timestamp": "2015-12-09T21:27:44Z",
+  "tags": {
+   "amenity": "toilets"
+  }
+ },
+ "w1466963397": {
+  "version": 2,
+  "timestamp": "2026-01-14T08:06:49Z",
+  "tags": {
+   "access": "yes",
+   "amenity": "toilets",
+   "building": "yes",
+   "building:levels": "1",
+   "changing_table": "no",
+   "unisex": "yes",
+   "wheelchair": "yes"
+  }
+ },
+ "n12064966844": {
+  "version": 1,
+  "timestamp": "2024-07-20T15:49:48Z",
+  "tags": {
+   "amenity": "toilets"
+  }
+ },
+ "w1115117373": {
+  "version": 1,
+  "timestamp": "2022-11-18T04:07:56Z",
+  "tags": {
+   "amenity": "toilets",
+   "building": "yes"
+  }
+ },
+ "w673923457": {
+  "version": 2,
+  "timestamp": "2023-05-09T12:48:52Z",
+  "tags": {
+   "amenity": "toilets",
+   "building": "toilets"
+  }
+ },
+ "n4304609803": {
+  "version": 4,
+  "timestamp": "2024-05-01T06:05:02Z",
+  "tags": {
+   "amenity": "toilets",
+   "check_date": "2024-05-01",
+   "name": "廁所"
+  }
+ },
+ "n9700723403": {
+  "version": 1,
+  "timestamp": "2022-04-28T13:51:32Z",
+  "tags": {
+   "amenity": "toilets"
+  }
+ },
+ "n2852358130": {
+  "version": 1,
+  "timestamp": "2014-05-12T08:33:03Z",
+  "tags": {
+   "amenity": "toilets"
+  }
+ },
+ "w1543002888": {
+  "version": 1,
+  "timestamp": "2026-07-22T14:27:14Z",
+  "tags": {
+   "amenity": "toilets",
+   "fee": "no",
+   "indoor": "room",
+   "level": "-1",
+   "male": "yes"
+  }
+ },
+ "n12829701632": {
+  "version": 1,
+  "timestamp": "2025-05-12T06:21:36Z",
+  "tags": {
+   "amenity": "toilets"
+  }
+ },
+ "n13961587613": {
+  "version": 1,
+  "timestamp": "2026-06-24T06:20:04Z",
+  "tags": {
+   "amenity": "toilets"
+  }
+ },
+ "w1024487631": {
+  "version": 2,
+  "timestamp": "2023-12-01T21:18:07Z",
+  "tags": {
+   "amenity": "toilets",
+   "building": "house",
+   "layer": "0"
+  }
+ },
+ "w1177544131": {
+  "version": 1,
+  "timestamp": "2023-05-30T09:33:37Z",
+  "tags": {
+   "amenity": "toilets",
+   "building": "yes"
+  }
+ },
+ "n3186194984": {
+  "version": 1,
+  "timestamp": "2014-11-14T09:16:59Z",
+  "tags": {
+   "amenity": "toilets"
+  }
+ },
+ "w1253287069": {
+  "version": 1,
+  "timestamp": "2024-02-21T14:46:06Z",
+  "tags": {
+   "amenity": "toilets",
+   "building": "yes"
+  }
+ },
+ "w492346305": {
+  "version": 2,
+  "timestamp": "2023-05-09T12:48:48Z",
+  "tags": {
+   "amenity": "toilets",
+   "building": "toilets"
+  }
+ },
+ "n4605284304": {
+  "version": 3,
+  "timestamp": "2017-05-26T20:16:20Z",
+  "tags": {
+   "amenity": "toilets",
+   "opening_hours": "Su-Th 11:00-21:30; Fr-Sa 11:00-22:00"
+  }
+ },
+ "w1563950778": {
+  "version": 1,
+  "timestamp": "2026-10-01T02:48:54Z",
+  "tags": {
+   "amenity": "toilets",
+   "building": "yes"
+  }
+ },
+ "w217447764": {
+  "version": 1,
+  "timestamp": "2013-04-14T15:36:15Z",
+  "tags": {
+   "amenity": "toilets",
+   "fee": "no"
+  }
+ },
+ "n4948167032": {
+  "version": 1,
+  "timestamp": "2017-07-03T06:04:34Z",
+  "tags": {
+   "amenity": "toilets"
+  }
+ },
+ "w312016579": {
+  "version": 1,
+  "timestamp": "2014-11-10T03:31:21Z",
+  "tags": {
+   "amenity": "toilets",
+   "building": "yes"
+  }
+ },
+ "n14227139133": {
+  "version": 1,
+  "timestamp": "2026-09-28T12:39:53Z",
+  "tags": {
+   "amenity": "shower",
+   "outdoor": "yes",
+   "unisex": "yes"
+  }
+ },
+ "n5867150652": {
+  "version": 5,
+  "timestamp": "2025-05-01T18:45:38Z",
+  "tags": {
+   "access": "yes",
+   "amenity": "toilets",
+   "name": "紀州庵新館公廁",
+   "ref": "A050000170;A050000171;A050000172",
+   "wheelchair": "designated"
+  }
+ },
+ "w1359332981": {
+  "version": 1,
+  "timestamp": "2025-02-12T14:17:11Z",
+  "tags": {
+   "amenity": "toilets",
+   "building": "yes"
+  }
+ },
+ "w260052689": {
+  "version": 2,
+  "timestamp": "2023-05-09T12:48:48Z",
+  "tags": {
+   "amenity": "toilets",
+   "building": "toilets"
+  }
+ },
+ "w662864265": {
+  "version": 4,
+  "timestamp": "2025-04-07T04:31:37Z",
+  "tags": {
+   "amenity": "toilets",
+   "building": "toilets",
+   "fee": "no"
+  }
+ },
+ "w517054850": {
+  "version": 2,
+  "timestamp": "2021-01-07T15:51:05Z",
+  "tags": {
+   "amenity": "toilets",
+   "changing_table": "no",
+   "fee": "no",
+   "indoor": "room",
+   "level": "8",
+   "male": "yes",
+   "name": "男廁所",
+   "room": "toilets"
+  }
+ },
+ "n5313112284": {
+  "version": 1,
+  "timestamp": "2017-12-31T07:14:59Z",
+  "tags": {
+   "amenity": "toilets",
+   "toilets:disposal": "flush"
+  }
+ },
+ "n2801443124": {
+  "version": 1,
+  "timestamp": "2014-04-19T16:18:51Z",
+  "tags": {
+   "amenity": "toilets"
+  }
+ },
+ "n10578320841": {
+  "version": 2,
+  "timestamp": "2024-03-19T21:16:39Z",
+  "tags": {
+   "amenity": "toilets"
+  }
+ },
+ "n3488558869": {
+  "version": 6,
+  "timestamp": "2019-01-04T13:51:52Z",
+  "tags": {
+   "amenity": "toilets",
+   "female": "yes",
+   "male": "yes",
+   "wheelchair": "yes"
+  }
+ },
+ "n13568634095": {
+  "version": 1,
+  "timestamp": "2026-02-16T02:30:11Z",
+  "tags": {
+   "amenity": "toilets"
+  }
+ },
+ "n6437440238": {
+  "version": 3,
+  "timestamp": "2026-11-13T01:33:53Z",
+  "tags": {
+   "access": "yes",
+   "amenity": "toilets",
+   "description": "portable"
+  }
+ },
+ "w1074392967": {
+  "version": 3,
+  "timestamp": "2023-05-09T12:48:52Z",
+  "tags": {
+   "amenity": "toilets",
+   "building": "toilets"
+  }
+ },
+ "w1069965414": {
+  "version": 1,
+  "timestamp": "2022-06-15T15:19:52Z",
+  "tags": {
+   "amenity": "toilets",
+   "building": "yes"
+  }
+ },
+ "n13276986157": {
+  "version": 2,
+  "timestamp": "2025-11-03T05:29:27Z",
+  "tags": {
+   "name": "東南亞集團 專辦外勞 台南分公司",
+   "name:en": "South East Asia Group (Tainan)",
+   "office": "employment_agency"
+  }
+ },
+ "n5369194674": {
+  "version": 5,
+  "timestamp": "2026-07-19T22:44:42Z",
+  "tags": {
+   "addr:city": "基隆市",
+   "addr:country": "TW",
+   "addr:district": "中正區",
+   "addr:full": "20248基隆市中正區中正路102號",
+   "addr:housenumber": "102",
+   "addr:postcode": "20248",
+   "addr:province": "台灣省",
+   "addr:street": "中正路",
+   "name": "基隆就業中心",
+   "office": "employment_agency",
+   "phone": "+886 2 2422 5263"
+  }
+ },
+ "n5769267400": {
+  "version": 2,
+  "timestamp": "2018-07-19T05:11:05Z",
+  "tags": {
+   "name": "淡水就業服務站",
+   "office": "employment_agency"
+  }
+ },
+ "w312549008": {
+  "version": 7,
+  "timestamp": "2025-12-02T10:34:30Z",
+  "tags": {
+   "addr:city": "台東縣",
+   "addr:country": "TW",
+   "addr:district": "金峰鄉",
+   "addr:full": "台東縣金峰鄉正興村8鄰正興105號",
+   "addr:full:en": "No.105,Zhengxing,Jinfeng Township,Taitung County 964,Taiwan",
+   "addr:hamlet": "正興村",
+   "addr:housenumber": "105",
+   "addr:neighbourhood": "8",
+   "addr:place": "正興",
+   "addr:postcode": "964001",
+   "addr:province": "台灣省",
+   "amenity": "school",
+   "education": "school",
+   "emergency": "assembly_point",
+   "emergency:amenity": "social_facility",
+   "emergency:social_facility": "shelter",
+   "emergency:social_facility:association_villages": "正興村",
+   "emergency:social_facility:for": "displaced_people",
+   "emergency:social_facility:id": "2404",
+   "emergency:social_facility:source": "內政部消防署",
+   "evacuation_center": "yes",
+   "grades": "1-6",
+   "name": "介達國小",
+   "name:en": "Jieda Elementary School",
+   "name:zh": "介達國小",
+   "social_facility": "shelter",
+   "wikidata": "Q75926338"
+  }
+ },
+ "w490436435": {
+  "version": 2,
+  "timestamp": "2022-03-26T13:40:41Z",
+  "tags": {
+   "addr:city": "金門縣",
+   "addr:country": "TW",
+   "addr:district": "烈嶼鄉",
+   "addr:full": "金門縣烈嶼鄉黃厝45號",
+   "addr:housenumber": "45",
+   "addr:place": "黃厝",
+   "addr:province": "福建省",
+   "amenity": "social_facility",
+   "building": "yes",
+   "emergency": "assembly_point",
+   "emergency:amenity": "social_facility",
+   "emergency:shelter_type": "水災,震災,土石流,海嘯",
+   "emergency:social_facility": "shelter",
+   "emergency:social_facility:association_villages": "黃埔村",
+   "emergency:social_facility:for": "displaced_people",
+   "emergency:social_facility:id": "64",
+   "emergency:social_facility:source": "內政部消防署",
+   "evacuation_center": "yes",
+   "name": "金門縣烈嶼鄉黃埔村辦公處",
+   "social_facility": "shelter"
+  }
+ },
+ "n14053545147": {
+  "version": 1,
+  "timestamp": "2026-07-27T10:37:16Z",
+  "tags": {
+   "amenity": "social_facility",
+   "name": "家屬休息室"
+  }
+ },
+ "n4891252380": {
+  "version": 3,
+  "timestamp": "2026-06-10T04:11:12Z",
+  "tags": {
+   "addr:city": "高雄市",
+   "addr:country": "TW",
+   "addr:district": "苓雅區",
+   "addr:full": "高雄市苓雅區四維三路2號9樓",
+   "addr:housenumber": "2",
+   "addr:street": "四維三路",
+   "amenity": "social_facility",
+   "emergency": "assembly_point",
+   "emergency:amenity": "social_facility",
+   "emergency:shelter_type": "水災,震災,土石流,海嘯",
+   "emergency:social_facility": "shelter",
+   "emergency:social_facility:association_villages": "需特殊照顧之失依兒童少年，如需異地安置始視情況進行開設",
+   "emergency:social_facility:for": "displaced_people",
+   "emergency:social_facility:id": "3425",
+   "emergency:social_facility:source": "內政部消防署",
+   "evacuation_center": "yes",
+   "name": "高雄市政府社會局陽光家園",
+   "social_facility:for": "youngsters"
+  }
+ },
+ "w1238803090": {
+  "version": 1,
+  "timestamp": "2024-01-11T09:28:07Z",
+  "tags": {
+   "amenity": "social_facility",
+   "name": "台南市私立佳里奇美綜合長照機構",
+   "social_facility": "day_care",
+   "social_facility:for": "senior"
+  }
+ },
+ "n9725910127": {
+  "version": 3,
+  "timestamp": "2026-04-02T00:31:54Z",
+  "tags": {
+   "addr:city": "桃園市",
+   "addr:country": "TW",
+   "addr:district": "蘆竹區",
+   "addr:floor": "3",
+   "addr:full": "桃園市蘆竹區錦溪路125號三樓",
+   "addr:housenumber": "125",
+   "addr:street": "錦溪路",
+   "amenity": "social_facility",
+   "name": "蘆竹錸工廠日間照護中心",
+   "social_facility": "ambulatory_care"
+  }
+ },
+ "n9049987657": {
+  "version": 6,
+  "timestamp": "2026-03-16T02:28:00Z",
+  "tags": {
+   "addr:city": "臺中市",
+   "addr:country": "TW",
+   "addr:district": "北區",
+   "addr:floor": "5樓",
+   "addr:full": "404臺中市北區館前路19號五樓",
+   "addr:housenumber": "19號",
+   "addr:place": "淡溝里30鄰",
+   "addr:postcode": "404",
+   "addr:street": "館前路",
+   "amenity": "social_facility",
+   "contact:email": "godeden120@yahoo.com.tw",
+   "contact:fax": "+886 (04)23232531",
+   "contact:phone": "+886 (04)23232510分機200至205",
+   "name": "財團法人伊甸社會福利基金會",
+   "object": "實際居住臺中市7-64歲身心障礙者及其家屬、家庭。/領有身心障礙手冊/證明者、或在生活上遭遇困難需要協助之身心障礙者。/協助疑似身心障礙者身心障礙證明鑑定相關事宜。/經臺中市身心障礙者生涯轉銜通報中心評估後有多重需求之身心障礙者。",
+   "organization_type": "生涯轉銜通報中心暨社區資源中心",
+   "Registration_Number": "台83內社字第8379702號",
+   "service_times": "週一至週五08：00~17：00",
+   "website": "https://www.eden.org.tw/"
+  }
+ },
+ "w734732306": {
+  "version": 5,
+  "timestamp": "2025-12-25T20:12:35Z",
+  "tags": {
+   "addr:city": "桃園市",
+   "addr:country": "TW",
+   "addr:district": "中壢區",
+   "addr:full": "桃園市中壢區正大街55號",
+   "addr:housenumber": "55",
+   "addr:street": "正大街",
+   "alt_name": "婦幼館",
+   "amenity": "social_facility",
+   "building": "public",
+   "building:levels": "4",
+   "emergency": "assembly_point",
+   "emergency:amenity": "social_facility",
+   "emergency:shelter_type": "震災,土石流",
+   "emergency:social_facility": "shelter",
+   "emergency:social_facility:association_villages": "五福里、五權里",
+   "emergency:social_facility:for": "displaced_people",
+   "emergency:social_facility:id": "5317",
+   "emergency:social_facility:source": "內政部消防署",
+   "evacuation_center": "yes",
+   "name": "中壢婦幼館",
+   "social_facility": "childrens_centre",
+   "social_facility:for": "child"
+  }
+ },
+ "n9411693039": {
+  "version": 3,
+  "timestamp": "2026-04-02T00:31:54Z",
+  "tags": {
+   "addr:city": "桃園市",
+   "addr:country": "TW",
+   "addr:district": "中壢區",
+   "addr:full": "桃園市中壢區立和路58巷66號",
+   "addr:housenumber": "66",
+   "addr:street": "立和路58巷",
+   "amenity": "social_facility",
+   "name": "金色年代長照機構",
+   "social_facility": "ambulatory_care"
+  }
+ },
+ "n4125248435": {
+  "version": 7,
+  "timestamp": "2026-07-21T04:51:05Z",
+  "tags": {
+   "access": "permissive",
+   "amenity": "drinking_water",
+   "description": "屏東縣內埔鄉廣濟路24號，屏東縣內埔戶政事務所",
+   "hot_water": "yes",
+   "level": "1",
+   "opening_hours": "Mo-Fr 08:00-17:30; Sa 09:00-12:00",
+   "operator": "屏東縣內埔戶政事務所",
+   "warm_water": "yes"
+  }
+ },
+ "n12679363921": {
+  "version": 3,
+  "timestamp": "2025-03-19T06:05:10Z",
+  "tags": {
+   "amenity": "drinking_water",
+   "fountain": "bottle_refill",
+   "level": "1"
+  }
+ },
+ "n3826161677": {
+  "version": 2,
+  "timestamp": "2016-06-06T17:39:01Z",
+  "tags": {
+   "amenity": "drinking_water",
+   "description": "台南市政府警察局白河分局飲水機",
+   "note": "共2台"
+  }
+ },
+ "n3914132280": {
+  "version": 3,
+  "timestamp": "2019-01-25T17:46:21Z",
+  "tags": {
+   "amenity": "drinking_water",
+   "cold_water": "yes",
+   "description": "台中市建國北路一段110號，中山醫學大學附設醫院飲水機，汝川大樓門診候診區",
+   "hot_water": "yes",
+   "indoor": "yes",
+   "level": "1",
+   "opening_hours": "Mo- Fr 08:00-20:00"
+  }
+ },
+ "n5696806673": {
+  "version": 3,
+  "timestamp": "2026-07-19T14:36:35Z",
+  "tags": {
+   "access": "yes",
+   "amenity": "drinking_water",
+   "brand": "賀眾牌",
+   "description": "100台北市中正區南昌路二段232號,臺北古亭郵局",
+   "ice": "1",
+   "iced_water": "yes",
+   "indoor": "yes",
+   "opening_hours": "Mo-Fr 08:30-16:00",
+   "operator": "郵局",
+   "warm_water": "yes"
+  }
+ },
+ "n6395708590": {
+  "version": 1,
+  "timestamp": "2019-04-10T09:41:57Z",
+  "tags": {
+   "amenity": "drinking_water",
+   "bottle": "容易",
+   "brand": "賀眾",
+   "description": "宜蘭縣政府衛生局行政大樓 地址：宜蘭縣宜蘭市女中路二段287號",
+   "hot_water": "yes",
+   "iced_water": "yes",
+   "level": "5",
+   "opening_hours": "Mo-Fr 08:00-17:30",
+   "warm_water": "yes"
+  }
+ },
+ "n6817963043": {
+  "version": 1,
+  "timestamp": "2019-09-23T16:54:31Z",
+  "tags": {
+   "access": "yes",
+   "amenity": "drinking_water",
+   "cold_water": "yes",
+   "description": "福德祠廁所旁的飲水機",
+   "hot_water": "yes",
+   "indoor": "no",
+   "warm_water": "yes"
+  }
+ },
+ "n4135175785": {
+  "version": 3,
+  "timestamp": "2019-08-23T10:23:50Z",
+  "tags": {
+   "access": "yes",
+   "amenity": "drinking_water",
+   "cold_water": "yes",
+   "hot_water": "yes",
+   "opening_hours": "Tu 10:00-17:00; Th-Fr 10:00-17:00",
+   "operator": "minicook 迷你庫兒童食育工作室",
+   "warm_water": "yes",
+   "website": "http://www.minicook.tw/;https://www.facebook.com/minicook/"
+  }
+ },
+ "n4193087054": {
+  "version": 5,
+  "timestamp": "2024-02-20T08:37:22Z",
+  "tags": {
+   "amenity": "drinking_water",
+   "description": "台中市南區忠明南路1183號，悅翔數位印刷",
+   "hot_water": "yes",
+   "iced_water": "yes",
+   "indoor": "yes",
+   "level": "1",
+   "opening_hours": "Mo-Fr",
+   "operator": "陳建中",
+   "warm_water": "yes"
+  }
+ },
+ "n4258351354": {
+  "version": 2,
+  "timestamp": "2024-02-20T08:37:22Z",
+  "tags": {
+   "amenity": "drinking_water",
+   "brand": "偉志",
+   "description": "高雄市旗津區海岸路28號，旗后安檢所 由安檢所值班或接待人員引導",
+   "hot_water": "yes",
+   "iced_water": "yes",
+   "indoor": "yes",
+   "level": "1",
+   "opening_hours": "24/7",
+   "operator": "海巡署",
+   "warm_water": "yes"
+  }
+ },
+ "n3842207765": {
+  "version": 2,
+  "timestamp": "2016-06-06T17:45:01Z",
+  "tags": {
+   "amenity": "drinking_water",
+   "bottle": "yes",
+   "description": "N棟西側飲水機",
+   "hot_water": "yes",
+   "iced_water": "yes",
+   "indoor": "yes",
+   "level": "-1,1,2,3,4,5,6",
+   "warm_water": "yes"
+  }
+ },
+ "n4214955255": {
+  "version": 6,
+  "timestamp": "2026-10-27T02:20:58Z",
+  "tags": {
+   "amenity": "drinking_water",
+   "check_date": "2026-10-27",
+   "description": "冷熱飲水機",
+   "fountain": "bottle_refill"
+  }
+ },
+ "n6395526477": {
+  "version": 3,
+  "timestamp": "2019-04-10T07:50:22Z",
+  "tags": {
+   "access": "yes",
+   "amenity": "drinking_water",
+   "bottle": "容易",
+   "brand": "賀眾",
+   "description": "宜蘭縣動植物防疫所(A棟1樓後方廚房內) 地址:宜蘭縣五結鄉利寶路60號",
+   "hot_water": "yes",
+   "indoor": "yes",
+   "level": "1",
+   "opening_hours": "Mo-Fr 08:00-17:00",
+   "warm_water": "yes"
+  }
+ },
+ "n3858737723": {
+  "version": 2,
+  "timestamp": "2017-01-06T01:09:15Z",
+  "tags": {
+   "amenity": "drinking_water",
+   "hot_water": "yes",
+   "iced_water": "yes",
+   "indoor": "yes",
+   "level": "1",
+   "warm_water": "yes"
+  }
+ },
+ "n6130570533": {
+  "version": 5,
+  "timestamp": "2023-08-22T09:50:25Z",
+  "tags": {
+   "amenity": "drinking_water",
+   "bottle": "yes",
+   "contact:phone": "+886 2 2345 0616",
+   "description": "臺北市松仁路95巷20號，博愛國小511教室",
+   "description:covid19": "至2021-11-30二級、三級警戒期間都不開放使用",
+   "is_in:district": "信義",
+   "opening_hours": "08:00-18:00",
+   "operator": "博愛國小總務處",
+   "ref": "1902a42",
+   "source": "台北自來水事業處",
+   "source:date": "2018-09-20 10:17:00",
+   "source:department": "國小",
+   "source:devision": "東區",
+   "source:type": "學校",
+   "source:url": "https://data.taipei/dataset/detail/metadata?id=155999f2-3c5d-486b-af58-d7f4c0b0a4c9",
+   "start_date": "2015-06-30 10:00:00"
+  }
+ },
+ "n12462664897": {
+  "version": 8,
+  "timestamp": "2025-04-08T09:27:58Z",
+  "tags": {
+   "amenity": "drinking_water",
+   "fountain": "bottle_refill",
+   "level": "1;2;3"
+  }
+ },
+ "n3842237950": {
+  "version": 3,
+  "timestamp": "2016-08-01T10:07:18Z",
+  "tags": {
+   "amenity": "drinking_water",
+   "description": "教學大樓三樓",
+   "hot_water": "yes",
+   "iced_water": "yes",
+   "indoor": "yes",
+   "level": "3",
+   "opening_hours": "Mo-Fr 08:00-17:30",
+   "warm_water": "yes"
+  }
+ },
+ "n4039322876": {
+  "version": 3,
+  "timestamp": "2019-08-21T10:01:02Z",
+  "tags": {
+   "amenity": "drinking_water",
+   "description": "南部科學工業園區管理局飲水機,共138台"
+  }
+ },
+ "n4177730473": {
+  "version": 3,
+  "timestamp": "2019-08-21T10:01:02Z",
+  "tags": {
+   "access": "yes",
+   "amenity": "drinking_water",
+   "cold_water": "yes",
+   "description": "新北市政府二樓飲水機,工務局轉角旁",
+   "hot_water": "yes",
+   "iced_water": "yes",
+   "indoor": "yes",
+   "level": "2",
+   "warm_water": "yes",
+   "wheelchair": "yes"
+  }
+ },
+ "n6395689359": {
+  "version": 1,
+  "timestamp": "2019-04-10T09:28:54Z",
+  "tags": {
+   "access": "yes",
+   "amenity": "drinking_water",
+   "bottle": "容易",
+   "brand": "賀眾",
+   "description": "宜蘭縣政府地方稅務局(進大門後直走至哺乳室旁穿越玻璃門後右轉至茶水間) 地址:宜蘭縣宜蘭市中山路二段165號",
+   "hot_water": "yes",
+   "indoor": "yes",
+   "level": "1",
+   "opening_hours": "Mo-Fr 08:00-17:30",
+   "warm_water": "yes"
+  }
+ },
+ "n12118065049": {
+  "version": 1,
+  "timestamp": "2024-08-18T07:55:11Z",
+  "tags": {
+   "access": "yes",
+   "amenity": "drinking_water",
+   "level": "1"
+  }
+ },
+ "n3981411558": {
+  "version": 3,
+  "timestamp": "2024-02-20T08:37:22Z",
+  "tags": {
+   "amenity": "drinking_water",
+   "description": "香山區玄奘路48號－善導活動中心1F，玄奘大學-善導活動中1F飲水機",
+   "hot_water": "yes",
+   "iced_water": "yes",
+   "indoor": "yes",
+   "level": "1",
+   "warm_water": "yes"
+  }
+ },
+ "n5990055921": {
+  "version": 2,
+  "timestamp": "2019-04-10T08:06:30Z",
+  "tags": {
+   "amenity": "drinking_water",
+   "bottle": "容易",
+   "brand": "賀眾",
+   "description": "宜蘭縣政府 首長事茶水間",
+   "hot_water": "yes",
+   "iced_water": "yes",
+   "level": "2",
+   "opening_hours": "Mo-Fr 06:00-22:00",
+   "warm_water": "yes"
+  }
+ },
+ "n4089366443": {
+  "version": 2,
+  "timestamp": "2019-08-23T10:23:50Z",
+  "tags": {
+   "amenity": "drinking_water",
+   "description": "彰化縣和美鎮公所飲水機,大門進去一樓左側服務台後方",
+   "hot_water": "yes",
+   "iced_water": "yes",
+   "indoor": "yes",
+   "level": "1",
+   "opening_hours": "Mo-Fr 08:00-17:30",
+   "warm_water": "yes"
+  }
+ },
+ "n1493009620": {
+  "version": 2,
+  "timestamp": "2017-09-07T00:43:54Z",
+  "tags": {
+   "amenity": "drinking_water"
+  }
+ },
+ "n6130571577": {
+  "version": 7,
+  "timestamp": "2024-01-03T14:53:12Z",
+  "tags": {
+   "amenity": "drinking_water",
+   "bottle": "yes",
+   "contact:phone": "+886 2 2181 2345#8674",
+   "description": "新北市三重區三和路3段5號B1，捷運三重國小站詢問處旁",
+   "description:covid19": "至2021-11-30二級、三級警戒期間都不開放使用",
+   "opening_hours": "24/7",
+   "operator": "臺北大眾捷運股份有限公司",
+   "ref": "0667a",
+   "source": "台北自來水事業處",
+   "source:date": "2018-09-03 12:15:00",
+   "source:department": "中和新蘆線",
+   "source:devision": "北區",
+   "source:type": "捷運站",
+   "source:url": "https://data.taipei/dataset/detail/metadata?id=155999f2-3c5d-486b-af58-d7f4c0b0a4c9",
+   "start_date": "2015-08-02 10:00:00"
+  }
+ },
+ "n4750058867": {
+  "version": 2,
+  "timestamp": "2018-05-05T13:57:18Z",
+  "tags": {
+   "amenity": "drinking_water"
+  }
+ },
+ "n13255667301": {
+  "version": 1,
+  "timestamp": "2025-10-25T10:26:59Z",
+  "tags": {
+   "amenity": "drinking_water"
+  }
+ }
+}

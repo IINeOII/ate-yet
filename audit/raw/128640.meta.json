@@ -1,0 +1,18 @@
+{
+  "id": "128640",
+  "title": "臺北市所屬直飲臺",
+  "publisher": "",
+  "license": "1",
+  "updated": "2026-11-06 16:14:44",
+  "resources": [
+    {
+      "url": "https://data.taipei/api/dataset/155999f2-3c5d-486b-af58-d7f4c0b0a4c9/resource/181097e0-c171-4bcd-ad41-c7b55dbc616e/download",
+      "format": "CSV",
+      "description": "直飲台基本資料",
+      "encoding": "BIG5"
+    }
+  ],
+  "picked": "https://data.taipei/api/dataset/155999f2-3c5d-486b-af58-d7f4c0b0a4c9/resource/181097e0-c171-4bcd-ad41-c7b55dbc616e/download",
+  "encoding": "big5",
+  "rows": 750
+}

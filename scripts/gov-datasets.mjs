@@ -1,11 +1,13 @@
 // 政府開放資料集清單：要匯入哪些、每一筆怎麼對應到地圖上的類別。
 import { loadBrowserScripts } from "./lib.mjs";
+import { cleanAddress } from "./gov-lib.mjs";
 const W = loadBrowserScripts("docs/js/categories.js");
 
 // 新增資料集前先用 scripts/probe-gov.mjs 看真實欄位（CLAUDE.md 規則 1、R7），授權見 CONSTRAINTS.md C14。
 //
 // map(row) 回傳一個或多個地點：
-//   { category, name, address, lat?, lng?, phone?, opening?, conditions? }
+//   { category, name, address, lat?, lng?, phone?, opening?, conditions?, referral? }
+// referral: true＝機關公告寫明「要先經社工評估」才能領（地圖會標「要先評估」）。只在查到機關原文時才設，原文出處寫在旁邊（ADR 0002）。
 // 座標沒有的話留空，由 import-gov.mjs 用「同地址的其他資料」「OSM 的地址或名稱」「sources/coords.csv」補上。
 
 const pick = (row, ...keys) => { for (const k of keys) if (row[k]) return String(row[k]).trim(); return ""; };
@@ -21,20 +23,24 @@ const SOCIAL = "社會福利服務中心：遇到急難、經濟困難、沒有�
 // 只服務特定年齡或身分的就業據點：一般人去了用不到（規則 9），在各資料集的 map 裡略過
 const NOT_GENERAL_JOBS = /銀髮|身心障礙|個案管理/;
 const timeOf = (...parts) => oneLine(parts.filter(Boolean).join(" "), 60);
+const norm = (s) => String(s || "").replace(/\s/g, "").replace(/台/g, "臺");
 
 export const DATASETS = [
   {
     id: "121332", city: "臺北市", short: "臺北市愛心餐食補給站",
     map: (r) => ({
       category: "food", name: `臺北市${r["機構名稱"]}`, address: r["地址"], lat: r["緯度"], lng: r["經度"], phone: r["電話"],
-      conditions: "愛心餐食補給站：急需餐食可以來這裡詢問，請先打電話確認領取方式。",
+      // 臺北市社會局 2026-06-15 說明：「民眾經通報並獲社工評估後，可持好食堂愛餐券…前往合作的友善店家用餐」（n.yam.com/Article/20260615169141）
+      conditions: "愛心餐食：要先由社福中心社工評估，通過後發給餐券，到合作店家用餐。急需時請先打電話給社福中心。",
+      referral: true,
     }),
   },
   {
     id: "135279", city: "臺北市", short: "臺北市政府實物銀行",
     // 只收社福中心：其他是平宅、學校、中途之家等內部發放點，一般人去了也領不到（另見排除規則）
+    // 同一則說明：「全市12區社福中心具備食物銀行分行功能」，物資經社工評估後發放
     map: (r) => (/社會福利服務中心$/.test(r["機構名稱"]) ? {
-      category: "food", name: `臺北市${r["機構名稱"]}`, address: r["地址"], conditions: FOOD_BANK,
+      category: "food", name: `臺北市${r["機構名稱"]}`, address: r["地址"], conditions: FOOD_BANK, referral: true,
     } : null),
   },
   {
@@ -77,6 +83,8 @@ export const DATASETS = [
         category: "food", name: /^新北市/.test(r.title) ? r.title : `新北市${r.title}`,
         address: `${r.county || "新北市"}${addr.startsWith(area) ? "" : area}${addr}`, phone: r.localcallservice,
         conditions: /公所/.test(r.title) ? `實物銀行領用站：${FOOD_BANK.replace("實物銀行：", "")}` : FOOD_BANK,
+        // 新北市五股區公所分行概況（2017、2018）：服務對象「經社工員評估有需要之高風險及弱勢家庭」
+        referral: true,
       };
     },
   },
@@ -84,7 +92,8 @@ export const DATASETS = [
     id: "147413", city: "桃園市", short: "桃園市安家實物銀行服務據點",
     map: (r) => ({
       category: "food", name: pick(r, "單位/機構名稱"), address: pick(r, "單位/機構地址"), phone: phone(pick(r, "電話")),
-      opening: oneLine(pick(r, "開放物資領取時間"), 60), conditions: FOOD_BANK,
+      // 桃園市社會局 sab.tycg.gov.tw/cp.aspx?n=7366（2026-12-14 更新）：「由社工員評估資格及需求後發給物資」
+      opening: oneLine(pick(r, "開放物資領取時間"), 60), conditions: FOOD_BANK, referral: true,
     }),
   },
 
@@ -105,8 +114,20 @@ export const DATASETS = [
     }),
   },
   {
+    // 只用來核對：郵局還在不在（中華郵政自己公布的營業據點，有在更新）
+    id: "5950", city: "全國", short: "中華郵政全國營業據點", reference: true,
+  },
+  {
     // 2017–2018 年的清單，之後停止更新：明白寫出來，讓人知道可能已撤除（規則：寧可說清楚，不要讓人白跑）
+    // 抽核（audit/REPORT.md）：設在郵局的 1,265 個裡，有 57 個郵局的局名和地址都已經不在中華郵政現行營業據點，場所都不在了，充電站不可能還在
     id: "28592", city: "全國", short: "中央機關免費手機充電站（2017–2018）",
+    check: (m, refs) => {
+      if (!/郵局$/.test(m.name) || !refs["5950"]) return null; // 不是郵局，或核對資料拿不到：沒辦法判斷，保留
+      // 局名常改（士林文化大學郵局→文化大學郵局、台北縣政府郵局→新北市政府郵局），同地址還有郵局就算還在
+      const seg = (a) => cleanAddress(a).replace(/[一二三四五六七八九]段/g, (c) => "一二三四五六七八九".indexOf(c[0]) + 1 + "段");
+      const open = (refs.open5950 ||= new Set(refs["5950"].flatMap((r) => [norm(r["局名"]), seg(r["縣市"] + r["鄉鎮市區"] + r["地址"])])));
+      return open.has(norm(m.name)) || open.has(seg(m.address)) ? null : "郵局已不在中華郵政現行營業據點";
+    },
     map: (r) => ({
       category: "charge", name: pick(r, "充電站名稱"), address: pick(r, "地址"), lat: r["緯度"], lng: r["經度"],
       conditions: "免費手機充電站：設在郵局、戶政事務所、車站等洽公場所，只有開放時間能用。這份清單是 2017–2018 年的，之後沒有更新，可能已經撤除。",

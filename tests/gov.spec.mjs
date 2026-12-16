@@ -54,7 +54,12 @@ test.describe("政府開放資料", () => {
     expect(byName(r, "社團法人台灣芒草心慈善協會淋浴服務據點-香香澡堂")).toMatchObject({ a: 25.0339, o: 121.4995 }); // sources/coords.csv
     expect(byName(r, "新北市土城社會福利服務中心")).toMatchObject({ a: 24.9823 }); // OSM 地址：排除高雄、雙溪區的同名路
     expect(byName(r, "新北市板橋區公所")).toMatchObject({ a: 25.0128 }); // OSM 名稱
-    expect(r.how).toMatchObject({ 資料集座標: 5, 同地址的其他資料: 2, 人工確認: 1, "OSM 地址": 1, "OSM 同名地點": 1 });
+    expect(r.how).toMatchObject({ 資料集座標: 4, 同地址的其他資料: 2, 人工確認: 1, "OSM 地址": 2, "OSM 同名地點": 1 });
+  });
+
+  test("資料集有座標、OSM 也有同地址時，用 OSM 的（對照中華郵政座標比較準，ADR 0003）", async () => {
+    const r = await run();
+    expect(byName(r, "測試關懷協會食物銀行")).toMatchObject({ a: 24.1149, o: 120.6512 }); // 資料集寫 24.115333, 120.650005
   });
 
   test("地址比對一定要對上同一個區：沒標區、或別區的同名道路都不採用", async () => {
@@ -105,6 +110,18 @@ test.describe("政府開放資料", () => {
     expect(addrKey("臺中市北區崇德路一段631號之2")).toBe(addrKey("臺中市北區崇德路一段631之2號"));
   });
 
+  test("[B14] 機關公告寫明要先經社工評估的（實物銀行、臺北愛心餐食）標 r=1，條件文字也寫清楚；可以直接去的不標", async () => {
+    const r = await run();
+    const meal = byName(r, "臺北市中正社會福利服務中心", "food");
+    expect(meal).toMatchObject({ r: 1 });
+    expect(meal.e).toMatch(/愛心餐食：要先由社福中心社工評估/); // 抽核前寫「急需餐食可以來這裡詢問」，看起來像可以直接去
+    expect(byName(r, "臺北市中正社會福利服務中心", "hygiene").r).toBeUndefined(); // 同一個地點的盥洗可以直接去
+    const r2 = await importGov({ offline: "tests/fixtures/gov-more", lookupFile: "tests/fixtures/gov-more/osm-lookup.ndjson", manualFile: `${FIX}/coords.csv`, partnersFile: null });
+    const anxin = r2.places.map((x) => x.p).filter((p) => p.g.includes("147521"));
+    expect(anxin.length).toBeGreaterThan(0); // 前提：安心點有放上去
+    for (const p of anxin) expect(p.r).toBeUndefined(); // 安心點沒有點數的人每年可直接兌換 3 次，不能標成「要先評估」
+  });
+
   test("某個資料集下載失敗：改用上次的快取，並在報告中說明", async () => {
     const cache = fs.mkdtempSync(path.join(os.tmpdir(), "wsm-cache-"));
     const ds = DATASETS.filter((d) => d.id === "121332");
@@ -147,6 +164,20 @@ test.describe("政府開放資料：2026-11-26 新增的資料集（充電、待
     expect(all(r, "charge").filter((p) => p.d === "雲林縣斗六市民生路187號")).toHaveLength(1);
     expect(all(r, "charge")).toHaveLength(4);
     for (const p of all(r, "charge")) expect(p.e).toContain("2017–2018");
+  });
+
+  test("[B15] 設在郵局的充電站：郵局已經不在中華郵政營業據點就不上地圖；核對資料拿不到時全部保留", async () => {
+    const r = await run2();
+    const names = all(r, "charge").map((p) => p.n);
+    expect(names).toContain("士林天母郵局"); // 前提：還在營業據點裡的郵局有放上去
+    expect(names).not.toContain("士林中正路郵局");
+    expect(names).toContain("台北縣政府郵局"); // 改名成新北市政府郵局，同地址（「一段」寫成「1段」）還在營業
+    expect(r.excluded).toContainEqual({ source: "28592", name: "士林中正路郵局", why: "郵局已不在中華郵政現行營業據點" });
+    expect(r.sources["5950"]).toMatchObject({ reference: true, places: 0 });
+    // 核對資料下載失敗：不能因為拿不到就把郵局全部刪掉
+    const noRef = await importGov({ offline: MORE, lookupFile: `${MORE}/osm-lookup.ndjson`, manualFile: `${FIX}/coords.csv`, partnersFile: null,
+      datasets: DATASETS.map((d) => (d.id === "5950" ? { ...d, id: "5950-missing" } : d)) });
+    expect(all(noRef, "charge").map((p) => p.n)).toContain("士林中正路郵局");
   });
 
   test("桃園安心點與嘉義市待用店家：寫清楚什麼時候可以直接去、什麼時候要先找社工", async () => {

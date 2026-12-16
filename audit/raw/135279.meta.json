@@ -1,0 +1,18 @@
+{
+  "id": "135279",
+  "title": "臺北市政府實物銀行聯絡資訊",
+  "publisher": "",
+  "license": "1",
+  "updated": "2026-10-13 20:45:22",
+  "resources": [
+    {
+      "url": "https://data.taipei/api/dataset/3fbc79e5-0138-4c89-8c47-39feddbd6d3f/resource/e38afd26-9ba8-42fa-8044-8e1571eecf83/download",
+      "format": "CSV",
+      "description": "臺北市政府實物銀行聯絡資訊",
+      "encoding": "UTF-8"
+    }
+  ],
+  "picked": "https://data.taipei/api/dataset/3fbc79e5-0138-4c89-8c47-39feddbd6d3f/resource/e38afd26-9ba8-42fa-8044-8e1571eecf83/download",
+  "encoding": "utf-8-bom",
+  "rows": 23
+}
