@@ -1,0 +1,24 @@
+{
+  "id": "53556",
+  "title": "臺南市公園設施資料",
+  "publisher": "",
+  "license": "1",
+  "updated": "2025-12-26 04:32:31",
+  "resources": [
+    {
+      "url": "https://soa.tainan.gov.tw/Api/Service/Get/a7e21d6b-7942-4c26-9b31-9e7cd8c41971",
+      "format": "JSON",
+      "description": "公園設施資料WGS84",
+      "encoding": "UTF-8"
+    },
+    {
+      "url": "https://data.tainan.gov.tw/File/ResourceCsvDownload/a7e21d6b-7942-4c26-9b31-9e7cd8c41971",
+      "format": "CSV",
+      "description": "公園設施資料WGS84",
+      "encoding": "UTF-8"
+    }
+  ],
+  "picked": "https://data.tainan.gov.tw/File/ResourceCsvDownload/a7e21d6b-7942-4c26-9b31-9e7cd8c41971",
+  "encoding": "utf-8-bom",
+  "rows": 426
+}

@@ -1,0 +1,18 @@
+{
+  "id": "139485",
+  "title": "嘉義市兒童福利服務中心",
+  "publisher": "",
+  "license": "1",
+  "updated": "2026-05-12 15:47:40",
+  "resources": [
+    {
+      "url": "https://data.chiayi.gov.tw/opendata/api/getResource?oid=f74d1ce4-857a-49b5-83ab-cf93f57bf716&rid=87ee3fbf-26f1-4f00-af5b-0d90d81070fd",
+      "format": "CSV",
+      "description": "嘉義市兒童福利服務中心-CSV",
+      "encoding": "UTF-8"
+    }
+  ],
+  "picked": "https://data.chiayi.gov.tw/opendata/api/getResource?oid=f74d1ce4-857a-49b5-83ab-cf93f57bf716&rid=87ee3fbf-26f1-4f00-af5b-0d90d81070fd",
+  "encoding": "utf-8",
+  "rows": 1
+}

@@ -1,0 +1,18 @@
+{
+  "id": "139121",
+  "title": "嘉義市社會福利服務中心",
+  "publisher": "",
+  "license": "1",
+  "updated": "2026-05-12 15:55:32",
+  "resources": [
+    {
+      "url": "https://data.chiayi.gov.tw/opendata/api/getResource?oid=d5eec023-1b60-47fd-9acf-218abc3de9ea&rid=2666c3c5-22fc-46f4-a6fd-4722785b5192",
+      "format": "CSV",
+      "description": "嘉義市社會福利服務中心",
+      "encoding": "UTF-8"
+    }
+  ],
+  "picked": "https://data.chiayi.gov.tw/opendata/api/getResource?oid=d5eec023-1b60-47fd-9acf-218abc3de9ea&rid=2666c3c5-22fc-46f4-a6fd-4722785b5192",
+  "encoding": "utf-8",
+  "rows": 2
+}

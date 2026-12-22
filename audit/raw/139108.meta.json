@@ -1,0 +1,18 @@
+{
+  "id": "139108",
+  "title": "嘉義市婦女福利服務中心",
+  "publisher": "",
+  "license": "1",
+  "updated": "2026-05-22 10:19:58",
+  "resources": [
+    {
+      "url": "https://data.chiayi.gov.tw/opendata/api/getResource?oid=d1ee44c4-fe20-48b9-bbc1-3867a629a85e&rid=38a8478b-2741-476b-bee8-6e7426b7b22b",
+      "format": "CSV",
+      "description": "嘉義市婦女福利服務中心",
+      "encoding": "UTF-8"
+    }
+  ],
+  "picked": "https://data.chiayi.gov.tw/opendata/api/getResource?oid=d1ee44c4-fe20-48b9-bbc1-3867a629a85e&rid=38a8478b-2741-476b-bee8-6e7426b7b22b",
+  "encoding": "utf-8",
+  "rows": 1
+}

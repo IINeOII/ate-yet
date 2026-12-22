@@ -1,0 +1,18 @@
+{
+  "id": "159525",
+  "title": "新住民社區服務據點",
+  "publisher": "",
+  "license": "1",
+  "updated": "2022-11-08 22:36:11",
+  "resources": [
+    {
+      "url": "https://ws.hl.gov.tw/001/Upload/518/relfile/23071/104507/656d6147-6080-453c-9550-474d45d69b09.csv",
+      "format": "CSV",
+      "description": "",
+      "encoding": "UTF-8"
+    }
+  ],
+  "picked": "https://ws.hl.gov.tw/001/Upload/518/relfile/23071/104507/656d6147-6080-453c-9550-474d45d69b09.csv",
+  "encoding": "utf-8-bom",
+  "rows": 4
+}

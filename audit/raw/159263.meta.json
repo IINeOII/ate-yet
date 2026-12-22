@@ -1,0 +1,18 @@
+{
+  "id": "159263",
+  "title": "家庭/社會福利服務中心",
+  "publisher": "",
+  "license": "1",
+  "updated": "2022-11-08 22:36:05",
+  "resources": [
+    {
+      "url": "https://ws.hl.gov.tw/001/Upload/518/relfile/23071/104507/83d4f6c5-6e92-41d1-a954-6ffc9c378a6b.csv",
+      "format": "CSV",
+      "description": "",
+      "encoding": "UTF-8"
+    }
+  ],
+  "picked": "https://ws.hl.gov.tw/001/Upload/518/relfile/23071/104507/83d4f6c5-6e92-41d1-a954-6ffc9c378a6b.csv",
+  "encoding": "utf-8",
+  "rows": 6
+}
