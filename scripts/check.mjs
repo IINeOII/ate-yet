@@ -8,7 +8,7 @@ import vm from "node:vm";
 import fs from "node:fs";
 import { read, exists, p, loadBrowserScripts, ok, fail, warn, section, finish } from "./lib.mjs";
 import { parseCsv, pickCoords } from "./gov-lib.mjs";
-import { DATASETS } from "./gov-datasets.mjs";
+import { DATASETS, MOHW_CHECKED } from "./gov-datasets.mjs";
 
 // 1. JavaScript 語法
 section("JavaScript 語法");
@@ -65,9 +65,11 @@ age > 120 ? warn(`超商惜食時段已經 ${age} 天沒確認，請重新查證
 
 // 政府資料：資料集編號不重複、每個都有測試檔；人工座標要在台灣範圍內（填錯經緯度順序也會擋下）
 const ids = DATASETS.map((d) => d.id);
+const mohwAge = Math.floor((Date.now() - new Date(MOHW_CHECKED)) / 86400000);
+mohwAge > 120 ? warn(`社福中心通訊錄（sources/mohw-sfc.csv）已經 ${mohwAge} 天沒和衛福部網頁核對`) : ok(`社福中心通訊錄 ${mohwAge} 天前核對`);
 new Set(ids).size === ids.length ? ok(`政府資料集 ${ids.length} 個，編號不重複`) : fail("gov-datasets.mjs 有重複的資料集編號");
 const fixtureDirs = fs.readdirSync(p("tests/fixtures")).filter((d) => d.startsWith("gov"));
-const noFixture = ids.filter((id) => !fixtureDirs.some((d) => ["csv", "json"].some((x) => exists(`tests/fixtures/${d}/${id}.${x}`))));
+const noFixture = DATASETS.filter((d) => !d.file).map((d) => d.id).filter((id) => !fixtureDirs.some((d) => ["csv", "json"].some((x) => exists(`tests/fixtures/${d}/${id}.${x}`))));
 // 測試檔不是每個都必須有，但沒有的要知道（新增資料集的流程見 SOP.md）
 noFixture.length ? warn(`這些政府資料集沒有測試檔（tests/fixtures/gov*）：${noFixture.join("、")}`) : ok("每個政府資料集都有測試檔");
 const manual = parseCsv(read("sources/coords.csv"));
