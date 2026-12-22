@@ -1,4 +1,4 @@
 # 抽核要跑的步驟（見 .github/workflows/audit.yml）：frame sample osm-now osm-meta datasets coords 
-steps: coords
+steps: datasets
 # 現有 18 個資料集（重新下載今天的版本，和地圖上的比對）＋對照組候選
-datasets:
+datasets: 83954 139121 53556 139108 139485 159525 159263 159544
