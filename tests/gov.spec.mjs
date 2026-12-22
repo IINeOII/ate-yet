@@ -7,7 +7,7 @@ import { test, expect } from "@playwright/test";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { importGov, report, addrKey } from "../scripts/import-gov.mjs";
+import { importGov, report, addrKey, addrTail, unique } from "../scripts/import-gov.mjs";
 import { DATASETS } from "../scripts/gov-datasets.mjs";
 import { twd97ToWgs84, decode, cleanAddress } from "../scripts/gov-lib.mjs";
 import { buildTiles, cellKey } from "../scripts/build-tiles.mjs";
@@ -205,5 +205,39 @@ test.describe("政府開放資料：2026-11-26 新增的資料集（充電、待
     expect(r.unresolved.map((u) => u.address)).toContain("新北市板橋區富山街8、10號");
     for (const p of r.places.map((x) => x.p)) expect(p.g.length).toBeGreaterThan(0);
     for (const id of ["28592", "147521", "95723", "133048", "83682", "53473", "63250", "159504", "121331"]) expect(r.sources[id].places).toBeGreaterThan(0);
+  });
+});
+
+test.describe("社福中心通訊錄（衛福部，sources/mohw-sfc.csv）", () => {
+  test.skip(({ isMobile }) => isMobile, "和畫面尺寸無關，只跑一次");
+  const mohw = DATASETS.filter((d) => d.id.startsWith("mohw"));
+  // 正式的名錄＋正式的人工座標，不需要網路
+  const load = () => importGov({ datasets: mohw, partnersFile: null });
+
+  test("每一筆都有名稱、地址、電話，出處指到該縣市的通訊錄頁面；沒有座標的列在待補，不會默默消失", async () => {
+    const r = await load();
+    const rows = Object.fromEntries(Object.values(r.sources).map((s) => [s.city, s.rows]));
+    expect(rows).toEqual({ 桃園市: 3, 臺中市: 14, 臺南市: 12, 花蓮縣: 5, 嘉義市: 2 });
+    expect(r.places.length + r.unresolved.length).toBe(36);
+    expect(r.places.length).toBeGreaterThan(0); // 前提：下面的迴圈有東西可以檢查
+    for (const { p } of r.places) {
+      expect(p).toMatchObject({ c: "social", p: expect.stringMatching(/^0\d-\d{4}-\d{3,4}$/), e: expect.stringContaining("請先打電話") });
+      expect(r.sources[p.g[0]].url).toMatch(/^https:\/\/www\.mohw\.gov\.tw\/ss\/cp-4528-\d+-204\.html$/);
+    }
+  });
+
+  test("[B16] 平鎮區這種區名裡有「鎮」「市」的，地址比對得到 OSM 門牌", () => {
+    for (const d of ["桃園市平鎮區", "高雄市前鎮區", "臺南市新市區", "花蓮縣玉里鎮", "臺北市中山區"]) expect(addrTail(`${d}大興街66巷35號`)).toBe("大興街66巷35號");
+    const osm = [{ lat: 24.910591, lng: 121.207964, district: "平鎮區" }];
+    expect(unique(osm, "桃園市平鎮區大興街66巷35號", true)).toEqual([24.910591, 121.207964]);
+    expect(unique(osm, "桃園市中壢區大興街66巷35號", true)).toBeNull();
+  });
+
+  test("同一個地址的兩個中心（臺南府中、府南）各自保留，電話不會不見", async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "wsm-mohw-"));
+    fs.writeFileSync(path.join(dir, "coords.csv"), "地址,緯度,經度\n臺南市南區南門路263號,22.98,120.2\n"); // 座標是編的
+    const r = await importGov({ datasets: mohw, partnersFile: null, manualFile: path.join(dir, "coords.csv") });
+    expect(byName(r, "臺南市府中社會福利服務中心").p).toBe("06-2231-000");
+    expect(byName(r, "臺南市府南社會福利服務中心").p).toBe("06-2150-795");
   });
 });

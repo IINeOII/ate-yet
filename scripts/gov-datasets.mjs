@@ -25,7 +25,22 @@ const NOT_GENERAL_JOBS = /銀髮|身心障礙|個案管理/;
 const timeOf = (...parts) => oneLine(parts.filter(Boolean).join(" "), 60);
 const norm = (s) => String(s || "").replace(/\s/g, "").replace(/台/g, "臺");
 
+// 衛福部社會安全網「社會福利服務中心通訊錄」：每個縣市一頁網頁，沒有開放資料檔，所以抄成 sources/mohw-sfc.csv（政府資料開放授權，C24）。
+// 只收地圖上沒有社福中心的縣市；桃園只收 3 個，其他 12 個已經在地圖上（安家實物銀行，147413）。
+// 名錄更新時：重抄 CSV，改這裡的更新日期和 MOHW_CHECKED（check.mjs 超過 120 天會提醒）。
+export const MOHW_CHECKED = "2026-12-22";
+const MOHW = [["桃園市", "48207", "2024-09-27"], ["臺中市", "48208", "2026-11-27"], ["臺南市", "48209", "2026-01-02"], ["花蓮縣", "48221", "2026-09-04"], ["嘉義市", "48225", "2026-06-13"]]
+  .map(([city, page, updated]) => ({
+    id: `mohw${page}`, city, short: `${city}社會福利服務中心通訊錄（衛生福利部）`, updated,
+    file: "sources/mohw-sfc.csv", url: `https://www.mohw.gov.tw/ss/cp-4528-${page}-204.html`,
+    map: (r) => ({
+      category: "social", name: `${city}${r["名稱"]}`.replace("花蓮縣花蓮市", "花蓮市"), address: r["地址"], phone: r["電話"], conditions: SOCIAL,
+      separate: true, // 臺南府中、府南是同一個地址的兩個中心，電話不同，不能合併成一筆
+    }),
+  }));
+
 export const DATASETS = [
+  ...MOHW,
   {
     id: "121332", city: "臺北市", short: "臺北市愛心餐食補給站",
     map: (r) => ({

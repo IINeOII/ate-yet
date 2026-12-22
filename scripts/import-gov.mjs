@@ -36,12 +36,13 @@ export const nameKey = (n) => String(n || "")
   .replace(/^(財團法人|社團法人)/, "")
   .replace(/^(臺北市|新北市|桃園市|臺中市|臺南市|高雄市|基隆市|新竹市|新竹縣|嘉義市|嘉義縣)(政府)?/, "").replace(/\s+/g, "");
 
+// 區? 是為了平鎮區、前鎮區、新市區：區名裡就有「鎮」「市」，不能只切到一半（B16）
 /** 地址去掉縣市、鄉鎮區，只留路名門牌（OSM 的 addr:street + addr:housenumber 通常沒有縣市） */
-export const addrTail = (a) => addrKey(a).replace(/^..[市縣]/, "").replace(/^[^路街道段巷弄號]{1,3}?[區鄉鎮市](?=.)/, "");
+export const addrTail = (a) => addrKey(a).replace(/^..[市縣]/, "").replace(/^[^路街道段巷弄號]{1,3}?[區鄉鎮市]區?(?=.)/, "");
 const CITY = (addr) => (cleanAddress(addr).match(/^(..[市縣])/) || [])[1] || "";
-const DISTRICT = (addr) => (cleanAddress(addr).match(/^..[市縣](.{1,3}?[區鄉鎮市])/) || [])[1] || "";
+const DISTRICT = (addr) => (cleanAddress(addr).match(/^..[市縣](.{1,3}?[區鄉鎮市]區?)/) || [])[1] || "";
 // OSM 比對只在這些城市的範圍內找，避免「中正路 18 號」對到別的縣市
-const CITY_BOX = { 臺北市: AREAS.台北, 新北市: AREAS.新北, 桃園市: AREAS.桃園, 臺中市: AREAS.台中, 臺南市: AREAS.台南, 高雄市: AREAS.高雄 };
+const CITY_BOX = { 臺北市: AREAS.台北, 新北市: AREAS.新北, 桃園市: AREAS.桃園, 臺中市: AREAS.台中, 臺南市: AREAS.台南, 高雄市: AREAS.高雄, 花蓮縣: [23.09, 120.98, 24.37, 121.78], 嘉義市: [23.44, 120.38, 23.52, 120.51] };
 const inBox = (v, box) => box && v.lat >= box[0] && v.lat <= box[2] && v.lng >= box[1] && v.lng <= box[3];
 
 // strictDistrict：地址比對時，OSM 那一筆一定要標明是同一個區（不同區常有同名道路）
@@ -86,6 +87,8 @@ function readManual(file) {
 
 /** 下載（或讀離線檔／快取）一個資料集，回傳 { meta, rows, status } */
 async function loadDataset(ds, { offline, cache }) {
+  // 抄進倉庫的名錄（網頁，沒有開放資料檔）：不用下載
+  if (ds.file && !offline) return { meta: { title: ds.short, updated: ds.updated }, rows: parseCsv(fs.readFileSync(path.join(root, ds.file), "utf8")).filter((r) => r["縣市"] === ds.city), status: "ok" };
   if (offline) {
     const f = ["csv", "json"].map((x) => path.join(offline, `${ds.id}.${x}`)).find((f) => fs.existsSync(f));
     if (!f) return { meta: { title: ds.short }, rows: [], status: "缺少測試檔" };
@@ -148,7 +151,7 @@ export async function importGov({ offline, cache, lookupFile, manualFile = path.
   }
   for (const ds of datasets.filter((d) => !d.reference)) {
     const { meta, rows, status } = await loadDataset(ds, { offline, cache });
-    sources[ds.id] = { name: ds.short, city: ds.city, title: meta.title, updated: meta.updated || "", url: `https://data.gov.tw/dataset/${ds.id}`, status, rows: rows.length, places: 0 };
+    sources[ds.id] = { name: ds.short, city: ds.city, title: meta.title, updated: meta.updated || "", url: ds.url || `https://data.gov.tw/dataset/${ds.id}`, status, rows: rows.length, places: 0 };
     rows.forEach((row, n) => {
       const mapped = ds.map(row);
       for (const m of [mapped].flat().filter(Boolean)) {
@@ -182,7 +185,7 @@ export async function importGov({ offline, cache, lookupFile, manualFile = path.
     how[via] = (how[via] || 0) + 1;
 
     // 同一個地點、同一類別在不同資料集出現（例如社福中心同時是愛心餐食和實物銀行），合併成一筆
-    const dup = `${r.category}|${k}`;
+    const dup = `${r.category}|${k}${r.separate ? `|${r.name}` : ""}`;
     if (seen.has(dup)) {
       const p = seen.get(dup);
       if (r.conditions && !p.e.includes(r.conditions)) p.e += ` ${r.conditions}`;
