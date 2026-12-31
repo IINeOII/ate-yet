@@ -17,16 +17,16 @@
         perm = await P.Geolocation.requestPermissions({ permissions: ["location", "coarseLocation"] });
       }
       if (perm.location !== "granted" && perm.coarseLocation !== "granted") {
-        throw new Error("沒有定位權限。可以到手機的「設定」打開，或直接拖曳地圖找。");
+        throw new Error(window.t("沒有定位權限。可以到手機的「設定」打開，或直接拖曳地圖找。"));
       }
       const pos = await P.Geolocation.getCurrentPosition({ enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
       return { lat: pos.coords.latitude, lng: pos.coords.longitude };
     }
     return new Promise((resolve, reject) => {
-      if (!navigator.geolocation) return reject(new Error("這個瀏覽器不能定位，請直接拖曳地圖。"));
+      if (!navigator.geolocation) return reject(new Error(window.t("這個瀏覽器不能定位，請直接拖曳地圖。")));
       navigator.geolocation.getCurrentPosition(
         (p) => resolve({ lat: p.coords.latitude, lng: p.coords.longitude }),
-        () => reject(new Error("沒有取得位置權限，可以直接拖曳地圖找。")),
+        () => reject(new Error(window.t("沒有取得位置權限，可以直接拖曳地圖找。"))),
         { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
       );
     });
@@ -49,7 +49,7 @@
   /** 分享；回傳 "shared" | "copied" | "failed" */
   async function share({ title, text, url }) {
     try {
-      if (isApp && P.Share) { await P.Share.share({ title, text, url, dialogTitle: "分享這個地點" }); return "shared"; }
+      if (isApp && P.Share) { await P.Share.share({ title, text, url, dialogTitle: window.t("分享這個地點") }); return "shared"; }
       if (navigator.share) { await navigator.share({ title, text, url }); return "shared"; }
     } catch (e) {
       if (e && (e.name === "AbortError" || /cancel/i.test(e.message || ""))) return "cancelled";

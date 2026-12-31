@@ -12,6 +12,7 @@ export default defineConfig({
   reporter: process.env.CI ? "github" : "list",
   use: {
     baseURL: "http://localhost:4173",
+    locale: "zh-TW", timezoneId: "Asia/Taipei", // 介面語言和起始城市跟著瀏覽器走；英文與倫敦在 london.spec.mjs 另外設
     ...chrome,
   },
   projects: [

@@ -24,7 +24,7 @@ const places = JSON.parse(read("docs/data/places.json"));
 if (!CFG.supabaseUrl && places.length === 0) fail("沒有後端，places.json 也是空的：平價餐食圖層會是空的");
 
 section("隱私權與聯絡");
-/example\.org/.test(read("docs/privacy.html")) ? fail("privacy.html 的聯絡信箱還是 example.org") : ok("隱私權政策聯絡方式已填");
+/example\.org/.test(read("docs/privacy.html") + read("docs/privacy-en.html")) ? fail("privacy.html 或 privacy-en.html 的聯絡信箱還是 example.org") : ok("隱私權政策聯絡方式已填");
 CFG.partnerEmail || CFG.partnerFormUrl ? ok("店家合作窗口已設定") : warn("沒有店家合作窗口：App 版的主要收入（店家刊登）沒有入口");
 CFG.feedbackUrl ? ok("資料錯誤回報管道已設定") : warn("沒有 feedbackUrl：使用者發現資料錯了沒地方說");
 

@@ -35,6 +35,8 @@
 | C23 | 程式碼倉庫是公開的（C11：GitHub Pages 免費方案只限公開倉庫）：放進倉庫的檔案、GitHub Actions 的 Summary 頁任何人都看得到 | 合作團體交來的不公開地址（女性庇護、中途之家）和「備註（不公開）」不能進倉庫；匯入報告裡不公開的地點連名稱都不列 | `scripts/add-partners.mjs` 匯入時拿掉；`check.mjs` 擋（`partners.mjs` 的 `leaks()`）；有測試與反向驗證 | 實際情況：倉庫公開 | 2026-11-27 |
 | C24 | 衛福部社會安全網網站的內容採「政府資料開放授權條款第 1 版」，可再利用，但要註明出處；各縣市「社會福利服務中心通訊錄」只有網頁，沒有開放資料檔 | 沒辦法每週自動更新，要人工重抄 | 抄成 `sources/mohw-sfc.csv`，每個縣市的出處連到該頁；`check.mjs` 超過 120 天沒核對會提醒 | topics.mohw.gov.tw/SS/cp-4545-49378-204.html | 2026-12-22 |
 | C20 | OpenFreeMap：向量地圖，免費、不限次數、不用註冊、可商業使用，要標示出處；服務「照現狀提供」，可能變更或停止。向量地圖要下載約 300 KB（壓縮後）的 MapLibre 程式，而且很吃手機效能 | 字最清楚，但舊手機可能卡；要先在真手機上試 | `docs/lab/basemap.html`；MapLibre 放在 `docs/vendor/maplibre` | openfreemap.org | 2026-11-26 |
+| C25 | Give Food（英國食物銀行名錄）：資料檔 CC BY 4.0，要標示出處並說明有修改；沒有開放時間，也沒有「要不要轉介」的欄位。2026-12-28 抽查倫敦 15 筆：5 筆相符、2 筆錯、8 筆網路上無法確認；相符的 5 筆都要先有轉介 | 不能寫成「走進去就能領」 | `import-givefood.mjs` 只收倫敦並排除辦公室、學校；地點顯示「先聯絡」；詳細資料與「關於」頁標示出處；有測試 | github.com/givefood/data 的 LICENSE；Citizens Advice「Using a food bank」 | 2026-12-31 |
+| C26 | 紐約市府網站的內容保留所有權利，再利用要先取得該機關同意；官方食物發放點清單（CFC_ACTIVE.pdf）只有 PDF | 取得書面同意前，不能把清單放進地圖 | 目前沒有任何紐約資料 | nyc.gov 使用條款 | 2026-12-28 |
 | C10 | 開發環境（Claude 的工作區）連不到 Overpass、OSM 圖磚、Android SDK、data.gov.tw、已發佈的網站；GitHub API 可以用，但下載不了 Actions 的 artifact（只能看紀錄） | Claude 只能用假資料測試；真實資料要在 GitHub Actions 上跑 | 查看資料集用 `probe.yml`（結果提交回分支）；PR 會跑真實資料建置（`build-data.yml`），結果在 Summary；打包要在你的電腦上跑 | 實測 | 2026-11-26 |
 
 ## 尚未查證、但未來功能會碰到的

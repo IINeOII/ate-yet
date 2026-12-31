@@ -61,11 +61,12 @@
   function expand(layerId, r, index) {
     if (r.i[0] === "g") {
       const srcs = (r.g || []).map((id) => index && index.gov && index.gov.sources[id]).filter(Boolean);
-      const partner = srcs.find((s) => s.kind === "partner");
+      const partner = srcs.find((s) => s.kind === "partner"), directory = srcs.some((s) => s.kind === "directory");
       return {
-        id: `gov:${r.i.slice(1)}`, source: partner ? "partner" : "gov", sources: srcs, partner: partner ? partner.name : "",
+        id: `gov:${r.i.slice(1)}`, source: partner ? "partner" : directory ? "directory" : "gov", sources: srcs, partner: partner ? partner.name : "",
         layer: layerId, category: r.c, name: r.n || "", lat: r.a, lng: r.o, lastVerified: r.v || "",
         address: r.d || "", opening: r.h || "", phone: r.p || "", conditions: r.e || "", website: r.w || "", fee: "", description: "",
+        mayRefer: r.r === 2, // 名錄沒寫要不要轉介：提醒先聯絡，不寫成「要先評估」（docs/adr/0005）
         referral: r.r === 1, // 機關公告寫明要先經社工評估（docs/adr/0002）
       };
     }

@@ -50,8 +50,41 @@ jobs:
           restore-keys: gov-
       - name: 匯入政府開放資料
         run: node scripts/import-gov.mjs build/gov.json --osm build/osm-lookup.ndjson --cache build/gov-cache
+      # 倫敦試點（adr/0005）：任何一步失敗都只警告，台灣的資料照樣建置、發佈
+      - uses: actions/cache@v4
+        with:
+          path: build/london
+          key: london-${{ steps.week.outputs.week }}-${{ github.run_id }}
+          restore-keys: |
+            london-${{ steps.week.outputs.week }}-
+            london-
+      - name: 倫敦試點資料
+        continue-on-error: true
+        run: |
+          mkdir -p build/london
+          cd build/london
+          week="${{ steps.week.outputs.week }}"
+          # 同一週只下載一次；失敗就沿用快取裡上一次的檔案
+          if [ "$(cat week 2>/dev/null)" != "$week" ]; then
+            get() { curl -fL --retry 3 --retry-delay 20 -A "AteYet/1.0 (+https://github.com/IINeOII/ate-yet)" -o "$1.new" "$2" && mv "$1.new" "$1"; }
+            if get london.osm.pbf https://download.geofabrik.de/europe/united-kingdom/england/greater-london-latest.osm.pbf \
+              && get locations.geojson https://raw.githubusercontent.com/givefood/data/main/locations.geojson \
+              && get foodbanks.geojson https://raw.githubusercontent.com/givefood/data/main/foodbanks.geojson; then
+              echo "$week" > week
+            else
+              echo "::warning::倫敦資料下載失敗，沿用上一次的檔案（沒有的話這次就沒有倫敦）"
+            fi
+          fi
+          cd ../..
+          python scripts/extract-osm.py build/london/london.osm.pbf build/london-candidates.ndjson
+          node scripts/import-givefood.mjs build/givefood.json build/london
+          # 兩樣都成功才併進去，避免只有一半
+          cat build/london-candidates.ndjson >> build/candidates.ndjson
       - name: 建置格子檔
-        run: node scripts/build-tiles.mjs build/candidates.ndjson build/osm "$(cat build/candidates.ndjson.timestamp)" --gov build/gov.json
+        run: |
+          extra=()
+          if [ -s build/givefood.json ]; then extra=(--gov build/givefood.json); fi
+          node scripts/build-tiles.mjs build/candidates.ndjson build/osm "$(cat build/candidates.ndjson.timestamp)" --gov build/gov.json "${extra[@]}"
       - name: 資料覆蓋率
         run: node scripts/coverage.mjs --dir build/osm
       - uses: actions/upload-artifact@v4

@@ -43,6 +43,32 @@ const local = [...html.matchAll(/(?:src|href)="((?!https?:|#|data:)[^"]+\.(?:js|
 const notCached = local.filter((f) => !shell.includes(f));
 notCached.length ? fail("index.html 用到但沒放進離線快取：" + notCached.join("、") + "（請加進 sw.js 的 SHELL，並把 VERSION 加一）") : ok("index.html 引用的檔案都在快取清單裡");
 
+// 英文介面（docs/js/i18n.js）：畫面上每一句中文都要有英文；漏掉只會默默顯示中文，不會報錯
+section("英文介面");
+{
+  const { EN } = new vm.Script(`${read("docs/js/i18n.js")};window.I18N`).runInNewContext({ window: {}, navigator: { language: "zh-TW" }, localStorage: { getItem: () => null } });
+  const CJK = /[\u4e00-\u9fff]/;
+  const need = new Set(), raw = [];
+  for (const f of ["docs/js/app.js", "docs/js/native.js"]) {
+    read(f).replace(/\/\*[\s\S]*?\*\//g, "").split(/\r?\n/).forEach((line) => {
+      if (/console\.(warn|error)/.test(line)) return;
+      const rest = line.replace(/(^|\s)\/\/ .*$/, "")
+        .replace(/\bt\("([^"]*)"/g, (_, x) => { need.add(x); return ""; })
+        .replace(/"([^"]*)"/g, (_, x) => { if (CJK.test(x) && x !== "中文") need.add(x); return ""; });
+      if (CJK.test(rest)) raw.push(`${f}：${rest.trim().slice(0, 60)}`);
+    });
+  }
+  for (const layer of Object.values(w.LAYERS)) [layer, ...layer.categories].forEach((c) => need.add(c.label));
+  const body = html.replace(/<!--[\s\S]*?-->/g, "").replace(/<meta[^>]*>/g, "");
+  for (const [, a, b] of body.matchAll(/>([^<>]+)<|aria-label="([^"]+)"/g)) if (CJK.test(a || b)) need.add((a || b).trim());
+  const untranslated = [...need].filter((x) => !EN[x]);
+  raw.length ? fail("這些中文沒有包在 t(\"…\") 裡，英文介面會看到中文：" + raw.join("；")) : ok("畫面文字都經過 t()");
+  untranslated.length ? fail("i18n.js 少了這些句子的英文：" + untranslated.join("；")) : ok(`${need.size} 句都有英文`);
+  const count = (f, re) => (read(f).match(re) || []).length;
+  ["<section>", "<li>"].every((x) => count("docs/privacy.html", new RegExp(x, "g")) === count("docs/privacy-en.html", new RegExp(x, "g")))
+    ? ok("中英文隱私權政策的段落數一致") : fail("privacy.html 和 privacy-en.html 的段落或項目數不同：改了其中一份，另一份也要改");
+}
+
 // 4. 資料檔格式
 section("資料檔");
 const validCats = Object.fromEntries(Object.entries(w.LAYERS).map(([id, l]) => [id, new Set(l.categories.map((c) => c.id))]));
