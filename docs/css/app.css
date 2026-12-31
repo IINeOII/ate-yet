@@ -83,7 +83,7 @@ svg.i { display: block; flex: none; }
   border-bottom: 5px solid var(--route);   /* 路線色帶：告訴使用者現在在哪一張地圖 */
   transition: border-color .2s;
 }
-.switch { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: 520px; }
+.switch { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-width: 0; gap: 6px; max-width: 520px; }
 .switch button {
   display: flex; align-items: center; gap: 8px;
   min-height: 48px; padding: 6px 10px; border-radius: var(--r-sign);

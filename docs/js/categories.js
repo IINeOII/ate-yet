@@ -112,6 +112,19 @@
     return null;
   };
 
+  // ── 台灣以外的試點城市（docs/adr/0005）：類別採白名單，沒有逐項抽查過的類別不收 ──
+  // 倫敦的 tourism=hostel 混有街友宿舍、婦女宿舍和學生宿舍，只收認得出是給旅客的青年旅館
+  const TOURIST_HOSTEL = /\bYHA\b|backpackers|st\.? christopher|\bclink\b|\bgenerator\b|wombat|\bastor\b|safestay|\ba&o\b|meininger|onefam|\bsmart (hyde|russell|camden)|palmers lodge|kabannas|urbany|\bNX london/i;
+  window.PILOTS = [{
+    id: "london",
+    box: [51.28, -0.52, 51.70, 0.34], // 南、西、北、東
+    center: [51.5074, -0.1278],
+    timeZone: "Europe/London", // 手機時區是這個就從這個城市開始，不必先要定位權限
+    osm: { free: { water: true, charge: true, hygiene: true }, cheap: { stay: (t) => TOURIST_HOSTEL.test(t.name || "") && !sensitive(t) } },
+  }];
+  window.inBox = ([s, w, n, e], lat, lng) => lat >= s && lat <= n && lng >= w && lng <= e;
+  window.pilotAt = (lat, lng) => window.PILOTS.find((x) => window.inBox(x.box, lat, lng)) || null;
+
   window.findCategory = function (layerId, catId) {
     return window.LAYERS[layerId].categories.find((c) => c.id === catId) || null;
   };

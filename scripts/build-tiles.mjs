@@ -3,8 +3,8 @@
  * 把 extract-osm.py 抽出的候選地點，用 docs/js/categories.js 分類，切成 0.1 度見方的小檔案。
  * App 依照目前畫面需要的格子載入，不必一次下載全台灣。
  *
- * 用法：node scripts/build-tiles.mjs build/osm-candidates.ndjson docs/data/osm [資料時間] [--gov build/gov.json]
- *   --gov：scripts/import-gov.mjs 整理好的政府開放資料，一起切進格子
+ * 用法：node scripts/build-tiles.mjs build/osm-candidates.ndjson docs/data/osm [資料時間] [--gov build/gov.json] [--gov build/givefood.json]
+ *   --gov：import-gov.mjs（政府開放資料）、import-givefood.mjs（倫敦食物銀行）整理好的檔案，一起切進格子；可以給多個
  * 輸出：
  *   docs/data/osm/index.json          格子清單、各類別數量、資料時間
  *   docs/data/osm/{free|cheap}/{格子}.json
@@ -28,11 +28,18 @@ export function toPlace(layerId, el) {
   const t = el.tags || {};
   const cat = W.classifyTags(layerId, t);
   if (!cat) return null;
-  const addr = [t["addr:city"], t["addr:district"], t["addr:street"], t["addr:housenumber"]].filter(Boolean).join("") || t["addr:full"] || "";
+  const pilot = W.pilotAt(el.lat, el.lon);
+  if (pilot) {
+    const rule = pilot.osm[layerId][cat];
+    if (!rule || (rule !== true && !rule(t))) return null;
+  }
+  // 台灣：城市區路號連在一起；其他地方：門牌 路名, 城市
+  const addr = (pilot ? [[t["addr:housenumber"], t["addr:street"]].filter(Boolean).join(" "), t["addr:city"]].filter(Boolean).join(", ")
+    : [t["addr:city"], t["addr:district"], t["addr:street"], t["addr:housenumber"]].filter(Boolean).join("")) || t["addr:full"] || "";
   const p = {
     i: (el.type === "way" ? "w" : el.type === "relation" ? "r" : "n") + el.id,
     a: el.lat, o: el.lon, c: cat,
-    n: t["name:zh"] || t.name || t.brand || t.operator || "",
+    n: (!pilot && t["name:zh"]) || t.name || t.brand || t.operator || "",
     h: t.opening_hours, d: addr || undefined,
     p: t.phone || t["contact:phone"], w: t.website || t["contact:website"],
     f: t.fee, s: t.description,
@@ -91,15 +98,18 @@ const LICENSE = `本資料夾的地點資料取自 OpenStreetMap，© OpenStreet
 
 編號以 g 開頭的地點取自政府開放資料平臺（https://data.gov.tw），依「政府資料開放授權條款－第1版」使用：
 https://data.gov.tw/license 。各資料集名稱與提供機關見 index.json 的 gov.sources。
+
+編號以 ggf- 開頭的地點取自 Give Food（https://www.givefood.org.uk），依 CC BY 4.0 使用：
+https://creativecommons.org/licenses/by/4.0/ 。只取倫敦地區並重新整理欄位。
 `;
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const args = process.argv.slice(2);
-  const g = args.indexOf("--gov");
-  const govFile = g >= 0 ? args.splice(g, 2)[1] : null;
+  const extra = [];
+  for (let g; (g = args.indexOf("--gov")) >= 0;) extra.push(JSON.parse(fs.readFileSync(args.splice(g, 2)[1], "utf8")));
   const [src, outDir, ts] = args;
   if (!src || !outDir) { console.error("用法：node scripts/build-tiles.mjs 候選.ndjson 輸出資料夾 [資料時間] [--gov 政府資料.json]"); process.exit(1); }
-  const gov = govFile ? JSON.parse(fs.readFileSync(govFile, "utf8")) : null;
+  const gov = extra.length ? { generatedAt: extra[0].generatedAt, sources: Object.assign({}, ...extra.map((x) => x.sources)), places: extra.flatMap((x) => x.places) } : null;
   const files = await buildTiles(readNdjson(src), ts || null, gov);
   fs.rmSync(outDir, { recursive: true, force: true });
   let bytes = 0;
@@ -113,7 +123,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   fs.writeFileSync(path.join(outDir, "LICENSE.txt"), LICENSE);
   const idx = files.get("index.json");
   const count = (l) => Object.values(idx.totals[l]).reduce((a, b) => a + b, 0);
-  if (gov) console.log(`其中政府開放資料 ${gov.places.length} 筆`);
+  if (gov) console.log(`其中政府開放資料與外部名錄 ${gov.places.length} 筆`);
   console.log(`免費資源 ${count("free")} 筆、平價好物 ${count("cheap")} 筆，共 ${files.size - 2} 個格子檔，${(bytes / 1e6).toFixed(1)} MB → ${outDir}`);
   if (count("free") === 0) { console.error("免費資源一筆都沒有，分類或資料檔可能有問題"); process.exit(1); }
 }

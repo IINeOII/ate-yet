@@ -86,7 +86,7 @@ export function stratified(strata, z = 1.96) {
 
 // ── frame：取得母體 ──
 async function frame(dir) {
-  const W = loadBrowserScripts("docs/js/config.js");
+  const W = loadBrowserScripts("docs/js/config.js", "docs/js/categories.js");
   const base = W.APP_CONFIG.dataFallbackUrl;
   const get = async (rel) => {
     if (dir) return JSON.parse(fs.readFileSync(path.join(dir, rel), "utf8"));
@@ -97,6 +97,7 @@ async function frame(dir) {
   const index = await get("index.json");
   const points = [];
   for (const key of Object.keys(index.cells.free)) for (const p of await get(`free/${key}.json`)) points.push(p);
+  points.splice(0, points.length, ...points.filter((p) => !W.pilotAt(p.a, p.o))); // 這套抽核方法只針對台灣；試點城市另外查
   points.sort((a, b) => a.i.localeCompare(b.i) || a.c.localeCompare(b.c));
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, "frame.ndjson"), points.map((p) => JSON.stringify(p)).join("\n") + "\n");
